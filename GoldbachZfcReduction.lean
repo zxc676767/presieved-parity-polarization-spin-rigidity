@@ -1,0 +1,4 @@
+import GoldbachZfcReduction.Paper10PolarizationAndBonferroni
+import GoldbachZfcReduction.Paper10VarianceBellChshAndKurtosis
+import GoldbachZfcReduction.Paper10PoincareMarkovAndRenormalization
+import GoldbachZfcReduction.Paper10FejerCurvatureAndFourLagJerk

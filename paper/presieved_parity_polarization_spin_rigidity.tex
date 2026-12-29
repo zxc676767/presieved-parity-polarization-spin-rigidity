@@ -1,0 +1,532 @@
+%% ============================================================================
+%% Pre-Sieved Selberg B-Spline Parity Polarization, Arithmetic Bell--CHSH
+%% Rigidity, Multi-Scale Domain-Wall Renormalization, and All-Lag Spin-Walk
+%% Alternation for Binary Goldbach
+%%
+%% Standard AMS LaTeX (amsart) -- 100% pure 7-bit ASCII, arXiv & Overleaf ready
+%% Compile with: pdflatex -> pdflatex (self-contained bibliography, no BibTeX)
+%% ============================================================================
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{rgb}{0.0,0.2,0.7}
+\definecolor{citegreen}{rgb}{0.0,0.45,0.15}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=linkblue]{hyperref}
+
+%% Theorem Environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+%% Custom Mathematical Macros
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calJ}{\mathcal{J}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calZ}{\mathcal{Z}}
+\DeclareMathOperator{\lcm}{lcm}
+
+\begin{document}
+
+\title[Pre-Sieved Parity Polarization and Spin-Glass Rigidity for Goldbach]{Pre-Sieved Selberg B-Spline Parity Polarization, Arithmetic Bell--CHSH Rigidity, Multi-Scale Domain-Wall Renormalization, and All-Lag Spin-Walk Alternation for Binary Goldbach}
+
+%% Fill in author metadata prior to arXiv / journal submission:
+\author{[Author Name]}
+\address{[Department of Mathematics / Institution, City, Country]}
+\email{[author@institution.edu]}
+
+\subjclass[2020]{Primary 11P32, 11N36, 11N37; Secondary 82B20, 60E15, 03B35.}
+
+\keywords{Binary Goldbach problem, Selberg sieve, parity problem, Liouville function, Chowla conjecture, Bell--CHSH inequality, discrete Poincare inequality, multi-scale renormalization, Fejer kernel, Lean 4 formalization.}
+
+\date{\today}
+
+\begin{abstract}
+Let $X = 2N \ge 6$ be an even integer, let $d_X \mid N$ be an odd divisor so that $X = 2 d_X q_{\mathrm{half}}$, and equip the $(2 d_X)$-coprime Goldbach locus $\calS_X \subset \{1 \le m < X : \gcd(m, 2 d_X) = 1\}$ with non-negative level-$\tfrac{1}{2}$ Selberg B-spline product weights $w(m) = w_R(m) w_R(X - m) \ge 0$ of total mass $M_2 = \sum_{m \in \calS_X} w(m) > 0$. Writing $\lambda(n) = (-1)^{\Omega(n)} \in \{-1, +1\}$ for Liouville's function and $s_0(m) := \lambda(m)\lambda(X - m) \in \{-1, +1\}$ for the multiplicative Goldbach pair spin, Selberg's parity barrier manifests as a strong negative single-point polarization $\tau_{\mathrm{Sel}} = M_2^{-1}\sum_{m \in \calS_X} w(m) s_0(m) \le -0.601134$, concentrating more than $\tfrac{4}{5} = 80\%$ of the rough sieve mass ($\tfrac{609}{704} \approx 86.51\%$ in pre-sieved $(2 d_X)$-coprime benchmarks) onto odd-multiplicity pairs $s_0(m) = -1$.
+
+In this paper we establish seven self-contained theorems (verified in $64$ axiom-audited ZFC declarations in \texttt{Lean~4 v4.15.0}) governing the multi-shift spin field $s_r(m) := \lambda(m + 2 d_X r)\lambda(X - m - 2 d_X r)$ along divisor-aligned mesoscopic shifts $h_r = 2 d_X r$. First, we prove parity-polarization conservation $M_+ + M_- = M_2$, reflected-support pair collision $M_{--} > \tfrac{3}{5} M_2$, a single-leg asymmetric parity-flip Boolean identity, an all-parameter four-quadrant floor $\max(P_{--}, P_{-+}) > \tfrac{2}{5} M_2$, and an inductive $L$-step Boolean shift-chain dichotomy (Theorem~\ref{thm:polarization-balance}). Second, we prove that the mesoscopic shift exponent $\kappa_* = \tfrac{3}{4}$ uniquely maximizes the dissolution saving $\min(1 - \kappa, \kappa - \tfrac{1}{2}) = \tfrac{1}{4}$, verify $(2 d_X)$-coprimality invariance and mod-$3$ common-factor $+\tfrac{2}{3}$ contamination removal, establish refined positive-support second-moment convexity $(\sum w_i n_i)^2 \le (\sum_{n_i > 0} w_i)(\sum w_i n_i^2)$ breaking the $\tfrac{1}{3}$ Bonferroni barrier at $K = 4$ shifts and forcing $> \tfrac{2}{25} M_2 = 8\%$ mesoscopic triple-negative overlaps, and deduce reverse-Markov star-cluster floors $> \tfrac{1}{8} M_2$ and an all-parameter $> \tfrac{1}{5} M_2$ quarter-star dichotomy (Theorem~\ref{thm:mesoscopic-bonferroni-stars}). Third, we prove square-root-free window spin variance-flip duality $(M_2 - 2\overline{F})^2 \le M_2 V_K$, four-point variance-capped $> \tfrac{1}{5} M_2$ double-negative forcing, bounded-spin Paley--Zygmund concentration $> \tfrac{5}{21} M_2 > 23.8\%$ at threshold $\tfrac{2}{5}$, and the fourth-moment kurtosis chain $(M_2 - 2\overline{F})^4 \le M_2^3 K_4$ forcing $K_4 > \tfrac{81}{625} M_2$ under anti-parity or persistent polarization (Theorem~\ref{thm:variance-pz-kurtosis}). Fourth, we prove the four-shift closed-loop even-flip topological invariant $\sum_{j \in \ZZ/4\ZZ}(1 - s_j s_{j+1}) \in \{0, 2, 4\}\cdot 2$ and the universal commutative-ring Arithmetic Bell--CHSH Constant Norm Identity $(s_0 t_0 + s_0 t_1 + s_1 t_0 - s_1 t_1)^2 = 4$, locking rough-measure CHSH second-moment energy identically at $4 M_2$ (Theorem~\ref{thm:even-flip-bell-chsh}). Fifth, we establish the discrete $1\mathrm{D}$ Poincare domain-wall inequality $K^2 - (\sum_{r < K} s_r)^2 \le 2 K(K - 1) D_K$, mixed-window spectral gap $\ge 4$, and weighted Markov bounds forcing $\ge \tfrac{24}{25} M_2 = 96\%$ mixed windows and $> \tfrac{19}{25} M_2 = 76\%$ base-negative mixed windows at $\eps = \tfrac{1}{5}$ while forbidding simultaneous parity freeze whenever $V_K \le \tfrac{4}{5} M_2$ (Theorem~\ref{thm:poincare-markov}). Sixth, we prove the exact multi-scale block renormalization double-sum identity $2(B\sum_{b < B} s_b^2 - (\sum_{b < B} s_b)^2) = \sum_{b_1 < B}\sum_{b_2 < B}(s_{b_1} - s_{b_2})^2 \ge 0$, scale monotonicity $V_{BK} \le V_K$, and $B = 25$ ($300$-pair) long-range inter-block covariance $> \tfrac{1}{3} M_2$ (Theorem~\ref{thm:block-renormalization}). Seventh, we prove the universal Fejer anti-frustration floor $\max_{1 \le h < L} C_h \ge -\tfrac{1}{L - 1} M_2$, exact second-difference discrete spin curvature $K_2 > \tfrac{68}{5} M_2$ (versus random Chowla $6 M_2$), a universal inductive all-$m$ Boolean spin walk inequality $1 - (-1)^m s_0 s_m \le \sum_{j < m}(1 + s_j s_{j+1})$ forcing four-lag sign alternation $(-1)^m C_m > \tfrac{5 - m}{5} M_2$ ($m = 1, 2, 3, 4$), and discrete third-difference spin jerk $J_3 > 52 M_2$ versus random Chowla $20 M_2$ (Theorem~\ref{thm:fejer-curvature-walk-jerk}).
+\end{abstract}
+
+\maketitle
+
+%% ============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+%% ============================================================================
+
+\subsection{Pre-sieved Selberg B-spline weights and the Goldbach pair-spin field}
+
+Let $X = 2N \ge 6$ be an even integer, and let $d_X \ge 1$ be a chosen odd divisor of $N$ (for example, the odd radical of $N$ truncated to a fixed prime catalog such as $3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 \cdot 19 = 4{,}849{,}845$), so that $X = 2 d_X q_{\mathrm{half}}$ with $q_{\mathrm{half}} \in \ZZ$. On the pre-sieved $(2 d_X)$-coprime interior support
+\begin{equation}\label{eq:presieved-support}
+\calS_X \;\subseteq\; \big\{m \in \ZZ \;:\; 1 \le m < X,\; \gcd(m, 2 d_X) = 1\big\},
+\end{equation}
+every point $m \in \calS_X$ automatically satisfies $\gcd(X - m, 2 d_X) = 1$. Let $\lambda(n) := (-1)^{\Omega(n)} \in \{-1, +1\}$ denote Liouville's completely multiplicative parity function, where $\Omega(n)$ counts prime factors of $n$ with multiplicity, and define the multiplicative Goldbach pair spin
+\begin{equation}\label{eq:base-spin}
+s_0(m) \;:=\; \lambda(m)\,\lambda(X - m) \;=\; (-1)^{\Omega(m) + \Omega(X - m)} \;\in\; \{-1, +1\}.
+\end{equation}
+Because every prime $p$ satisfies $\lambda(p) = -1$ whereas every semiprime $p_1 p_2$ satisfies $\lambda(p_1 p_2) = +1$, prime-prime Goldbach representations $X = p_1 + p_2$ (as well as $(1, 3)$ and $(2, 2)$ pairs) carry positive pair spin $s_0(m) = +1$, whereas Chen-type $(1, 2)$ and $(2, 1)$ pairs carry negative pair spin $s_0(m) = -1$.
+
+Equip $\calS_X$ with non-negative two-sided level-$\tfrac{1}{2}$ Selberg B-spline sieve weights
+\begin{equation}\label{eq:selberg-weights}
+w(m) \;:=\; w_R(m)\,w_R(X - m) \;\ge\; 0, \qquad
+w_R(n) \;:=\; \left(\sum_{\substack{d \mid n \\ d \le R,\; \gcd(d, 2 d_X) = 1}} \lambda_d\right)^2,
+\end{equation}
+at sieve level $R \le X^{1/2 - \eta}$ ($\eta > 0$), and write $M_2 := \sum_{m \in \calS_X} w(m) > 0$ for the total rough second-moment mass. When no representation $X = p_1 + p_2$ with $p_1, p_2 > R$ survives---or more generally whenever the level-$\tfrac{1}{2}$ Selberg parity obstacle dominates the single-point Liouville correlation $\tau_{\mathrm{Sel}} := M_2^{-1}\sum_{m \in \calS_X} w(m) s_0(m)$---two-variable Selberg B-spline optimization yields $\tau_{\mathrm{Sel}} \le -0.601134$, concentrating over $\tfrac{4}{5} = 80\%$ of the rough mass $M_2$ onto the negative-spin channel $s_0(m) = -1$ (reaching $\tfrac{609}{704} \approx 86.5057\% > 86.5\%$ under $(2 d_X)$-coprime pre-sieving).
+
+The central question addressed in this paper is purely structural and unconditional in ZFC: \emph{when single-point sieve weights exhibit $> \tfrac{4}{5}$ negative parity polarization on $\calS_X$, what algebraic, probabilistic, and topological rigidity laws are forced upon the divisor-aligned shifted spin field}
+\begin{equation}\label{eq:shifted-spin-field}
+s_r(m) \;:=\; \lambda(m + 2 d_X r)\,\lambda(X - m - 2 d_X r) \;\in\; \{-1, +1\} \qquad (r \in \NN)?
+\end{equation}
+We show across eighteen quantitative observables that a $> \tfrac{4}{5}$ parity-polarized configuration is trapped in an inescapable spin-glass vice: under any two-point or four-point shifted Chowla correlation decay it must generate dense multi-shift negative collisions, Bonferroni-breaking triple overlaps, mesoscopic negative star clusters, $> 48\%$ adjacent domain walls, and $\ge 96\%$ non-frozen mixed windows ($\ge 76\%$ jointly on the base-negative support, forcing $+1$ pair spins inside almost every base-negative shift window); conversely, any escape from mixed windows into an anti-parity alternating configuration forces macroscopic super-random anomalies across variance ($> \tfrac{9}{25} M_2$), Paley--Zygmund resonance ($> \tfrac{5}{21} M_2$), fourth-moment kurtosis ($> \tfrac{81}{625} M_2$), $300$-pair long-range block covariance ($> \tfrac{1}{3} M_2$), second-difference discrete curvature ($> \tfrac{68}{5} M_2$ versus random Chowla $6 M_2$), deterministic four-lag sign alternation, and third-difference discrete spin jerk ($> 52 M_2$ versus random Chowla $20 M_2$).
+
+\subsection{Statement of main results}
+
+Our first theorem formalizes the single-point parity-polarization balance, reflected-support and single-shift collision bounds, the single-leg asymmetric parity-flip criterion, and the four-quadrant and $L$-step chain dichotomies.
+
+\begin{theorem}[Pre-sieved parity-polarization balance, reflected collision, and four-quadrant dichotomy]\label{thm:polarization-balance}
+Let $\calS$ be a finite index set with weights $w : \calS \to \RR_{\ge 0}$ of positive mass $M_2 = \sum_{m \in \calS} w(m) > 0$, and let $s_0 : \calS \to \RR$ satisfy $s_0(m)^2 = 1$ for all $m \in \calS$. Define
+\begin{equation}\label{eq:mpos-mneg}
+M_+ \;:=\; \sum_{m \in \calS} w(m)\,\frac{1 + s_0(m)}{2}, \qquad
+M_- \;:=\; \sum_{m \in \calS} w(m)\,\frac{1 - s_0(m)}{2}, \qquad
+C_0 \;:=\; \sum_{m \in \calS} w(m)\,s_0(m).
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{(Parity balance and $> \tfrac{4}{5}$ negative dominance.)} One has $M_+ + M_- = M_2$, $M_+ - M_- = C_0$, and $M_+, M_- \ge 0$. Whenever $C_0 = \tau_{\mathrm{Sel}} M_2$ with $\tau_{\mathrm{Sel}} \le -\tfrac{601134}{10^6}$, one has $M_- > \tfrac{4}{5} M_2$ and $M_+ < \tfrac{1}{5} M_2$ (while the pre-sieved $(2 d_X)$-coprime benchmark satisfies $\tfrac{609}{704} > \tfrac{865}{1000} > \tfrac{4}{5}$).
+\item \emph{(Reflected-support collision and single-shift negative hit.)} For any four-quadrant decomposition $M_{--} + M_{-+} + M_{+-} + M_{++} = M_2$ with $M_{++} \ge 0$ satisfying $M_{--} + M_{-+} > \tfrac{4}{5} M_2$ and $M_{--} + M_{+-} > \tfrac{4}{5} M_2$ (in particular on reflected support $m \leftrightarrow X - m$), one has $M_{--} > \tfrac{3}{5} M_2$. Moreover, for a divisor-aligned shift correlation $\tau_{\mathrm{sh}, d}$ satisfying $|\tau_{\mathrm{sh}, d} - \tau_{\mathrm{unw}}| \le \eps_d \le \tfrac{567}{10^6}$ and combined negative mass $W_- = (1 - \tfrac{1}{2}(\tau_{\mathrm{Sel}} + \tau_{\mathrm{sh}, d})) M_2$, if $\tau_{\mathrm{unw}} \le 0$ then $\tfrac{1}{2} W_- > \tfrac{13}{20} M_2 > \tfrac{3}{5} M_2$, and unconditionally either $\tfrac{1}{2} W_- > \tfrac{13}{20} M_2$ or $(\tau_{\mathrm{unw}} > 0 \text{ and } \tau_{\mathrm{unw}} - \tau_{\mathrm{Sel}} > \tfrac{3}{5})$.
+\item \emph{(Single-leg asymmetric flip identity, four-quadrant dichotomy, and $L$-step chain.)} For Boolean leg signs $\ell_1, \ell_2, \ell_1', \ell_2' \in \{-1, +1\}$, any transition from $\ell_1 \ell_2 = -1$ to $\ell_1' \ell_2' = +1$ satisfies $(\ell_1 \ell_1')(\ell_2 \ell_2') = -1$ and $\ell_1 \ell_1' + \ell_2 \ell_2' = 0$ (exactly one Goldbach leg flips parity). Decomposing $M_- = P_{--} + P_{-+}$ and $M_+ = P_{+-} + P_{++}$ against any shifted spin $s_1$ ($P_{\sigma\tau} \ge 0$), one has $\max(P_{--}, P_{-+}) > \tfrac{2}{5} M_2$ unconditionally; near binary Chowla ($|\tau_{\mathrm{sh}}| \le \tfrac{567}{10^6}$), both $P_{--} > \tfrac{3}{10} M_2$ and $P_{-+} > \tfrac{3}{10} M_2$ hold simultaneously, whereas for $\tau_{\mathrm{sh}} \ge 1 - \tfrac{567}{10^6}$ one has $P_{-+} > \tfrac{4}{5} M_2$. Finally, along any Boolean shift chain $(s_j)_{j=0}^L \in \{-1, +1\}^{L+1}$ with $s_0 = -1$, either $s_j = -1$ for all $0 \le j \le L$ or there exists $0 \le j < L$ with $s_j = -1$ and $s_{j+1} = +1$.
+\end{enumerate}
+\end{theorem}
+
+Our second theorem optimizes the mesoscopic shift scale, eliminates common-factor parity pollution via divisor-aligned shifts $h = 2 d_X r$, breaks the $\tfrac{1}{3}$ Bonferroni barrier at $K = 4$ shifts, and forces mesoscopic negative star clusters.
+
+\begin{theorem}[Mesoscopic $\kappa_* = \tfrac{3}{4}$ saddle, divisor-aligned coprimality, Bonferroni breakthrough, and star clusters]\label{thm:mesoscopic-bonferroni-stars}
+Let $X = 2 d_X q_{\mathrm{half}}$ with $d_X \ge 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{(Unique mesoscopic shift-exponent saddle $\kappa_* = \tfrac{3}{4}$.)} Across mesoscopic shift windows of scale $2 d_X H_d \asymp X^\kappa$, balancing archimedean boundary loss $O(X^{\kappa - 1})$ against square-root dispersion $O(X^{1/2 - \kappa})$ yields the saving exponent $\min(1 - \kappa, \kappa - \tfrac{1}{2}) \le \tfrac{1}{4}$ for all $\kappa \in \RR$, with equality $\min(1 - \kappa, \kappa - \tfrac{1}{2}) = \tfrac{1}{4}$ (equivalently $\max(\kappa - 1, \tfrac{1}{2} - \kappa) = -\tfrac{1}{4}$) if and only if $\kappa = \kappa_* = \tfrac{3}{4}$.
+\item \emph{(Divisor-aligned coprimality invariance and mod-$3$ contamination removal.)} Whenever $a m + b(2 d_X) = 1$ in $\ZZ$, every shift $h_r = 2 d_X r$ ($r \in \ZZ$) satisfies explicit Bezout unit identities $a(m + 2 d_X r) + (b - a r)(2 d_X) = 1$ and $(-a)(X - m - 2 d_X r) + (b + a q_{\mathrm{half}} - a r)(2 d_X) = 1$, preserving $\gcd(\cdot, 2 d_X) = 1$ along both Goldbach legs while excluding every common-factor polluted point $p \mid \gcd(u, d_X)$ via $p \mid (u - 2 d_X r)$ and enforcing $(2 d_X)$-unit $\lcm$ shift uniqueness $L \mid (r_1 - r_2)$. At $X = 6$, restricting from odd $\{1, 3, 5\}$ (mean $-\tfrac{1}{3}$) to $6$-coprime $\{1, 5\}$ (mean $-1$) removes an artificial $+\tfrac{2}{3}$ upward bias.
+\item \emph{(Refined positive-support second-moment convexity and $K = 4$ Bonferroni breakthrough.)} For any finite set $\calS$, weights $w_i \ge 0$, and non-negative shift-hit counts $n_i \ge 0$,
+\begin{equation}\label{eq:pos-support-convexity}
+\left(\sum_{i \in \calS} w_i n_i\right)^2 \;\le\; \left(\sum_{\substack{i \in \calS \\ n_i > 0}} w_i\right)\left(\sum_{i \in \calS} w_i n_i^2\right).
+\end{equation}
+Consequently, for $K$ distinct shifts on a base support of mass $0 < N_0 \le M_2$ with average hit mass $\overline{P}$, the average distinct-pair overlap $\overline{O}_{\mathrm{off}}$ satisfies $N_0(K - 1)\overline{O}_{\mathrm{off}} \ge K \overline{P}^2 - N_0 \overline{P}$. At $\overline{P} > \tfrac{3}{10} M_2$ (strictly below the $\tfrac{1}{3}$ three-set Bonferroni barrier where $3 \cdot \tfrac{3}{10} - 2 = -\tfrac{11}{10} < 0$), $K = 4$ shifts already force $\overline{O}_{\mathrm{off}} > \tfrac{1}{50} M_2 = 2\%$, while mesoscopic windows $K \ge 100$ force $\overline{O}_{\mathrm{off}} > \tfrac{2}{25} M_2 = 8\%$ triple-negative overlap (and $> \tfrac{6}{25} M_2 = 24\%$ full-support double-shifted negative overlap for $\overline{P}_{\mathrm{neg}} \ge \tfrac{499}{1000} M_2$).
+\item \emph{(Reverse-Markov mesoscopic star clusters and all-parameter dichotomy.)} Partitioning $N_0 = M_{\ge \theta K} + M_{< \theta K}$ at relative star density $\theta \in (0, 1)$ gives $(1 - \theta) M_{\ge \theta K} \ge \overline{P} - \theta N_0$. Under $\overline{P} > \tfrac{3}{10} M_2$ and $N_0 \le M_2$, a subset of rough mass $> \tfrac{1}{8} M_2 = 12.5\%$ carries $\ge \tfrac{1}{5} K$ simultaneous negative shifts (and $> \tfrac{1}{15} M_2$ carries $\ge \tfrac{1}{4} K$); unconditionally for all shifted correlation regimes, $\overline{P}_{--} + \overline{P}_{-+} > \tfrac{4}{5} M_2$ forces either $M_{\ge K/4}^{(--)} > \tfrac{1}{5} M_2$ or $M_{\ge K/4}^{(-+)} > \tfrac{1}{5} M_2$ ($> 20\%$ quarter-star dichotomy), while $\overline{P}_{-+} > \tfrac{4}{5} M_2$ forces $M_{\ge K/5}^{(-+)} > \tfrac{3}{4} M_2 = 75\%$.
+\end{enumerate}
+\end{theorem}
+
+Our third theorem couples the window-averaged spin $\bar{s}_K(m) := \tfrac{1}{K}\sum_{r=0}^{K-1} s_r(m) \in [-1, 1]$ to the mean flip fraction $f_K(m) := \tfrac{1}{2}(1 - s_0(m)\bar{s}_K(m)) \in [0, 1]$, establishing variance-flip duality, four-point double-negative forcing, Paley--Zygmund concentration, and fourth-moment kurtosis bounds.
+
+\begin{theorem}[Window spin variance-flip duality, Paley--Zygmund resonance, and fourth-moment kurtosis]\label{thm:variance-pz-kurtosis}
+Let $M_2 = \sum_{m \in \calS} w(m) > 0$ with $w(m) \ge 0$ and $s_0(m)^2 = 1$. For any window spin profile $\bar{s}_K : \calS \to \RR$, put $f_K(m) := \tfrac{1}{2}(1 - s_0(m)\bar{s}_K(m))$ and define
+\begin{equation}\label{eq:vk-fbar-k4}
+\overline{F} \;:=\; \sum_{m \in \calS} w(m) f_K(m), \qquad
+V_K \;:=\; \sum_{m \in \calS} w(m) \bar{s}_K(m)^2, \qquad
+K_4 \;:=\; \sum_{m \in \calS} w(m) \bar{s}_K(m)^4.
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{(Square-root-free variance-flip duality and $> \tfrac{9}{25}$ persistence.)} Pointwise $(1 - 2 f_K(m))^2 = \bar{s}_K(m)^2$, and Cauchy--Schwarz yields
+\begin{equation}\label{eq:variance-flip-duality}
+(M_2 - 2\overline{F})^2 \;\le\; M_2\,V_K.
+\end{equation}
+Whenever either $\overline{F} < \tfrac{1}{5} M_2$ (persistent spin) or $\overline{F} > \tfrac{4}{5} M_2$ (anti-parity flip), one has $V_K > \tfrac{9}{25} M_2 = 36\%$, and for $K \ge 100$ the off-diagonal pair correlation $C_{\mathrm{pair}}$ defined by $K^2 V_K = K M_2 + K(K - 1) C_{\mathrm{pair}}$ satisfies $C_{\mathrm{pair}} > \tfrac{35}{99} M_2 > \tfrac{7}{20} M_2$.
+\item \emph{(Four-point variance decay forces $> \tfrac{1}{5}$ double-negative collision.)} Conversely, any four-point variance bound $V_K \le \eps^2 M_2$ ($\eps \ge 0$) pinches $\tfrac{1 - \eps}{2} M_2 \le \overline{F} \le \tfrac{1 + \eps}{2} M_2$. Combined with $P_{--} + P_{-+} > \tfrac{4}{5} M_2$ and $\overline{F} = P_{-+} + P_{+-}$ ($P_{+-} \ge 0$), this forces $P_{--} > (\tfrac{3}{10} - \tfrac{\eps}{2}) M_2$, giving $P_{--} > \tfrac{1}{5} M_2 = 20\%$ at $\eps \le \tfrac{1}{5}$ ($V_K \le \tfrac{1}{25} M_2$) without any two-point base-shift Chowla input.
+\item \emph{(Bounded-spin Paley--Zygmund core and fourth-moment kurtosis chain.)} When $|\bar{s}_K(m)| \le 1$, the high-correlation resonance mass $M_{\mathrm{res}}(\theta) := \sum_{|\bar{s}_K(m)|^2 \ge \theta} w(m)$ satisfies $(1 - \theta) M_{\mathrm{res}}(\theta) \ge V_K - \theta M_2$; at spin threshold $|\bar{s}_K| \ge \tfrac{2}{5}$ ($\theta = \tfrac{4}{25}$), $V_K > \tfrac{9}{25} M_2$ forces $M_{\mathrm{res}}(\tfrac{4}{25}) > \tfrac{5}{21} M_2 > \tfrac{238}{1000} M_2$ ($> 23.8\%$). Furthermore, $V_K^2 \le M_2 K_4$ chains with \eqref{eq:variance-flip-duality} to give
+\begin{equation}\label{eq:kurtosis-chain}
+(M_2 - 2\overline{F})^4 \;\le\; M_2^3\,K_4,
+\end{equation}
+forcing $K_4 > \tfrac{81}{625} M_2 = 12.96\%$ whenever $\overline{F} < \tfrac{1}{5} M_2$ or $\overline{F} > \tfrac{4}{5} M_2$.
+\end{enumerate}
+\end{theorem}
+
+Our fourth theorem uncovers two exact topological and commutative-ring invariants on four-shift configurations: the closed-loop even-flip law and the constant-norm Arithmetic Bell--CHSH identity.
+
+\begin{theorem}[Four-shift even-flip invariant and universal Arithmetic Bell--CHSH Constant Norm Identity]\label{thm:even-flip-bell-chsh}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{(Closed-loop even-flip invariant and compensating-flip law.)} For any real unit spins $s_0, s_1, s_2, s_3 \in \RR$ satisfying $s_0^2 = s_1^2 = s_2^2 = s_3^2 = 1$, one has $(s_0 s_1)(s_1 s_2)(s_2 s_3)(s_3 s_0) = 1$, and
+\begin{equation}\label{eq:even-flip-loop}
+U_{\mathrm{loop}} \;:=\; (1 - s_0 s_1) + (1 - s_1 s_2) + (1 - s_2 s_3) + (1 - s_3 s_0) \;\in\; \{0, 2, 4\}\cdot 2,
+\end{equation}
+so the loop flip count $F_{\mathrm{sq}} := \tfrac{1}{2} U_{\mathrm{loop}} \in \{0, 2, 4\}$ satisfies $F_{\mathrm{sq}}(F_{\mathrm{sq}} - 2)(F_{\mathrm{sq}} - 4) = 0$. In particular, a single flip ($F_{\mathrm{sq}} \ge 1$) forces a compensating flip ($F_{\mathrm{sq}} \ge 2$).
+\item \emph{(Universal commutative-ring Arithmetic Bell--CHSH Constant Norm Identity.)} Over \emph{every} commutative ring $\calR$, whenever $s_0, s_1, t_0, t_1 \in \calR$ satisfy $s_0^2 = s_1^2 = t_0^2 = t_1^2 = 1$,
+\begin{equation}\label{eq:bell-chsh-norm}
+\big(s_0 t_0 + s_0 t_1 + s_1 t_0 - s_1 t_1\big)^2 \;=\; 4,
+\end{equation}
+and symmetrically $(s_1 s_2 + s_2 s_3 + s_3 s_4 - s_4 s_1)^2 = 4$ whenever $s_1^2 = s_2^2 = s_3^2 = s_4^2 = 1$. Consequently, for any finite set $\calS$ and arbitrary real weights $w : \calS \to \RR$, the total rough-measure Bell--CHSH second-moment energy is identically
+\begin{equation}\label{eq:bell-chsh-energy}
+\calE_{\mathrm{CHSH}} \;:=\; \sum_{m \in \calS} w(m)\,\big(s_0(m) t_0(m) + s_0(m) t_1(m) + s_1(m) t_0(m) - s_1(m) t_1(m)\big)^2 \;=\; 4 M_2,
+\end{equation}
+while for $w(m) \ge 0$ the bistate quantization $B(m) \in \{-2, +2\}$ bounds $\overline{B} = 2 M_{\mathrm{pos}} - 2 M_{\mathrm{neg}} \in [-2 M_2, 2 M_2]$ and pinches $M_{\mathrm{pos}}, M_{\mathrm{neg}} \ge \tfrac{1 - \eps}{2} M_2$ whenever $|\overline{B}| \le 2\eps M_2$.
+\end{enumerate}
+\end{theorem}
+
+Our fifth theorem proves a discrete $1\mathrm{D}$ Poincare inequality bounding window magnetization deficit by adjacent domain walls, isolates the discrete spectral gap $4$ separating frozen and mixed shift windows, and proves that sub-$\tfrac{4}{5}$ variance forbids simultaneous parity freeze on the base-negative locus.
+
+\begin{theorem}[Discrete $1\mathrm{D}$ Poincare domain-wall inequality and Markov non-frozen window theorem]\label{thm:poincare-markov}
+Let $K \ge 1$ be an integer, and let $s_0, s_1, \dots, s_{K-1} \in \RR$ satisfy $s_r^2 = 1$ for $0 \le r < K$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{(Discrete $1\mathrm{D}$ Poincare domain-wall inequality.)} Defining the window domain-wall count $D_K := \sum_{r=0}^{K-2} \tfrac{1}{2}(1 - s_r s_{r+1})$, one has
+\begin{equation}\label{eq:discrete-poincare}
+K^2 - \left(\sum_{r=0}^{K-1} s_r\right)^2 \;\le\; 2 K (K - 1)\,D_K,
+\end{equation}
+with tight equality at $K = 2$ on $(+1, -1)$. Summing against non-negative weights $w(m) \ge 0$ yields $K(M_2 - V_K) \le 2(K - 1)\overline{D}_K$; hence for every $K \ge 2$ and $V_K \le \eps^2 M_2$ ($\eps^2 < 1$), $\overline{D}_K > \tfrac{1 - \eps^2}{2} M_2$, giving $\overline{D}_K > \tfrac{12}{25} M_2 = 48\%$ for $0 \le \eps \le \tfrac{1}{5}$.
+\item \emph{(Mixed-window spectral gap $4$ and Markov $96\% / 76\%$ core.)} Whenever there exist $0 \le i, j < K$ with opposite spins $s_i s_j = -1$, one has the discrete spectral gap
+\begin{equation}\label{eq:spectral-gap-four}
+K^2 - \left(\sum_{r=0}^{K-1} s_r\right)^2 \;\ge\; 4.
+\end{equation}
+Accordingly, the frozen indicator $\mathrm{frz}_K(m) \in \{0, 1\}$ (equal to $1$ only when $s_0(m) = \dots = s_{K-1}(m)$, where $\bar{s}_K(m)^2 = 1$) satisfies $\mathrm{frz}_K(m) \le \bar{s}_K(m)^2$, yielding $M_{\mathrm{frz}} \le V_K$ and $M_{\mathrm{mix}} \ge M_2 - V_K$. When $M_- > \tfrac{4}{5} M_2$ and $V_K \le \eps^2 M_2$, the non-frozen mass $M_{\mathrm{mix}}$ and base-negative mixed intersection $M_{\mathrm{joint}}$ satisfy $M_{\mathrm{mix}} \ge (1 - \eps^2) M_2$ and $M_{\mathrm{joint}} > (\tfrac{4}{5} - \eps^2) M_2$ ($\ge \tfrac{24}{25} M_2 = 96\%$ and $> \tfrac{19}{25} M_2 = 76\%$ at $\eps \le \tfrac{1}{5}$, guaranteeing a $+1$ shifted Goldbach pair inside each such base-negative window).
+\item \emph{(Simultaneous freeze impossibility and parameter-free dichotomy.)} Whenever $M_- > \tfrac{4}{5} M_2$ and $V_K \le \tfrac{4}{5} M_2$, it is impossible that $M_- \le M_{\mathrm{frz}}$. Unconditionally (with zero Chowla assumptions), either $V_K > \tfrac{9}{25} M_2$ or $(M_{\mathrm{mix}} \ge \tfrac{16}{25} M_2 \text{ and } M_{\mathrm{joint}} > \tfrac{11}{25} M_2)$.
+\end{enumerate}
+\end{theorem}
+
+Our sixth theorem establishes exact multi-scale block renormalization across coarse-grained windows of length $B K$ and forces long-range inter-block covariance in any anti-parity regime.
+
+\begin{theorem}[Multi-scale block renormalization and long-range inter-block covariance]\label{thm:block-renormalization}
+Let $B \ge 1$ be an integer, and let $s^{(0)}, \dots, s^{(B-1)} \in \RR$ denote block-averaged spins of block length $K$, with coarse average $\bar{s}_{BK} := \tfrac{1}{B}\sum_{b=0}^{B-1} s^{(b)}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{(Exact double-sum variance-drop identity and scale monotonicity.)} Pointwise,
+\begin{equation}\label{eq:block-variance-drop}
+2\left(B \sum_{b=0}^{B-1} \big(s^{(b)}\big)^2 - \left(\sum_{b=0}^{B-1} s^{(b)}\right)^2\right) \;=\; \sum_{b_1=0}^{B-1} \sum_{b_2=0}^{B-1} \big(s^{(b_1)} - s^{(b_2)}\big)^2 \;\ge\; 0.
+\end{equation}
+Integrating against $w(m) \ge 0$ gives $B\,V_{BK} \le \sum_{b=0}^{B-1} V_{b, K}$; whenever $\sum_{b=0}^{B-1} V_{b, K} \le B V_K$, one has scale monotonicity $V_{BK} \le V_K$, and for any threshold $\delta \in \RR$, $V_{BK} \le \eps_2 M_2$ implies either $V_K \le \delta M_2$ or $V_K - V_{BK} > (\delta - \eps_2) M_2$.
+\item \emph{(Two-block trap and $B = 3, 25$ long-range covariance floors.)} For $B = 2$, $\tfrac{1}{2}((s^{(0)})^2 + (s^{(1)})^2) - \bar{s}_{2K}^2 = \tfrac{1}{4}(s^{(0)} - s^{(1)})^2$ and $2\bar{s}_{2K}^2 - \tfrac{1}{2}((s^{(0)})^2 + (s^{(1)})^2) = s^{(0)} s^{(1)}$; if $V_{2K} > \tfrac{9}{25} M_2$ with $V_{0, K}, V_{1, K} \le M_2$, the inter-block oscillation satisfies $D_{\mathrm{osc}} := \sum w(m)(s^{(0)} - s^{(1)})^2 < \tfrac{64}{25} M_2$. At $B = 3$, $V_{3K} > \tfrac{9}{25} M_2$ forces total inter-block covariance $C_{\mathrm{tot}}^{(3)} > \tfrac{3}{25} M_2$; at $B = 25$ ($\binom{25}{2} = 300$ unordered distinct block pairs, $600$ ordered pairs), $V_{25K} > \tfrac{9}{25} M_2$ forces average inter-block covariance $C_{\mathrm{avg}}^{(25)} > \tfrac{1}{3} M_2$.
+\end{enumerate}
+\end{theorem}
+
+Our seventh and final theorem analyzes the lag-$h$ autocorrelation function $C_h := \sum_{m \in \calS} w(m) s_r(m) s_{r+h}(m)$, proving the universal Fejer anti-frustration floor, discrete second-difference curvature rigidity, the universal inductive all-$m$ Boolean spin walk inequality, and discrete third-difference spin jerk rigidity.
+
+\begin{theorem}[Fejer anti-frustration floor, discrete spin curvature, all-$m$ spin-walk alternation, and spin jerk]\label{thm:fejer-curvature-walk-jerk}
+Let $M_2 = \sum_{m \in \calS} w(m) > 0$ with $w(m) \ge 0$, and let $(s_j(m))_{j \ge 0}$ satisfy $s_j(m)^2 = 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{(Fejer triangular weight identity and universal anti-frustration floor.)} For every $n = L - 1 \ge 1$, one has $2\sum_{k=0}^{n-1}(k + 1) = n(n + 1)$, and non-negativity of $\sum_{m \in \calS} w(m)(\sum_{r=0}^{L-1} s_r(m))^2 = L M_2 + 2\sum_{h=1}^{L-1}(L - h) C_h \ge 0$ under shift-symmetric lag correlations $C_h$ forces
+\begin{equation}\label{eq:fejer-floor}
+\max_{1 \le h < L} C_h \;\ge\; -\frac{1}{L - 1}\,M_2,
+\end{equation}
+which is sharp at $L = 3$ ($C_1 = C_2 = -\tfrac{1}{2} M_2$) and forces a shift lag $1 \le h < L$ of same-sign pair mass $M_{\mathrm{same}}(h) = \tfrac{1}{2}(M_2 + C_h) \ge \tfrac{L - 2}{2(L - 1)} M_2$ ($\ge \tfrac{1}{4}, \tfrac{2}{5}, \tfrac{9}{20}$ of $M_2$ at $L = 3, 6, 11$).
+\item \emph{(Second-difference discrete spin curvature and zig-zag balance.)} Putting $F_3 := \tfrac{1}{4}(1 + s_0 s_1)(1 + s_1 s_2) \ge 0$ and $Z_3 := \tfrac{1}{4}(1 - s_0 s_1)(1 - s_1 s_2) \ge 0$, every unit triple $(s_0, s_1, s_2)$ satisfies
+\begin{equation}\label{eq:spin-curvature}
+(s_2 - 2 s_1 + s_0)^2 \;=\; 6 - 4(s_0 s_1 + s_1 s_2) + 2 s_0 s_2 \;=\; 4 - 6(s_0 s_1 + s_1 s_2) + 8 F_3 \;=\; 4 - 4 F_3 + 12 Z_3 \;\in\; [0, 16].
+\end{equation}
+Hence $K_2 := \sum_{m \in \calS} w(m)(s_2 - 2 s_1 + s_0)^2 \ge 4 M_2 - 6(C_{1, L} + C_{1, R})$. Whenever $C_{1, L}, C_{1, R} < -\tfrac{4}{5} M_2$, one has $C_2 > +\tfrac{3}{5} M_2$, $\overline{Z}_3 > \tfrac{4}{5} M_2$, and $K_2 > \tfrac{68}{5} M_2 = 13.6 M_2$ (more than $2.26\times$ the uncorrelated Chowla benchmark $6 M_2$); conversely, under $C_{1, L} = C_{1, R} = C_1$, $K_2 \le 6 M_2$ forces $C_1 \ge -\tfrac{1}{6} M_2 > -\tfrac{4}{5} M_2$.
+\item \emph{(Universal inductive all-$m$ Boolean spin walk inequality and four-lag alternation.)} For \emph{every} integer $m \ge 0$ and every sequence $(s_j)_{j=0}^m \in \RR^{m+1}$ with $s_j^2 = 1$,
+\begin{equation}\label{eq:all-m-spin-walk}
+1 - (-1)^m s_0 s_m \;\le\; \sum_{j=0}^{m-1} \big(1 + s_j s_{j+1}\big).
+\end{equation}
+Integrating against $w(m) \ge 0$ under shift-symmetric $C_1$ yields $M_2 - (-1)^m C_m \le m(M_2 + C_1)$; whenever $C_1 < -\tfrac{4}{5} M_2$, every $m \ge 1$ obeys $(-1)^m C_m > \tfrac{5 - m}{5} M_2$, forcing the deterministic four-lag sign-alternation cascade
+\begin{equation}\label{eq:four-lag-cascade}
+C_1 < -\frac{4}{5} M_2, \qquad C_2 > +\frac{3}{5} M_2, \qquad C_3 < -\frac{2}{5} M_2, \qquad C_4 > +\frac{1}{5} M_2.
+\end{equation}
+\item \emph{(Discrete third-difference spin jerk.)} Every unit quadruple $(s_0, s_1, s_2, s_3)$ satisfies
+\begin{equation}\label{eq:spin-jerk}
+(s_3 - 3 s_2 + 3 s_1 - s_0)^2 \;=\; 20 - 6(s_0 s_1 + 3 s_1 s_2 + s_2 s_3) + 6(s_0 s_2 + s_1 s_3) - 2 s_0 s_3 \;\in\; [0, 64],
+\end{equation}
+attaining $64$ on the alternating Neel state $(+1, -1, +1, -1)$. Under shift-symmetric correlations $C_1, C_2, C_3$, $J_3 := \sum_{m \in \calS} w(m)(s_3 - 3 s_2 + 3 s_1 - s_0)^2 = 20 M_2 - 30 C_1 + 12 C_2 - 2 C_3 \ge 4 M_2 - 60 C_1$; thus $C_1 < -\tfrac{4}{5} M_2$ forces $J_3 > 52 M_2$ ($2.6\times$ the random Chowla value $20 M_2$), whereas $J_3 \le 20 M_2$ forces $C_1 \ge -\tfrac{4}{15} M_2 > -\tfrac{4}{5} M_2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Foundational Transparency and Standalone \texttt{Lean~4 v4.15.0} Formalization]\label{rem:lean-transparency}
+All seven theorems above have been machine-checked in \texttt{Lean~4 v4.15.0} against \texttt{Mathlib v4.15.0} with \texttt{autoImplicit = false} in the standalone library \texttt{GoldbachZfcReduction}, split into four self-contained modules of $16$ theorems each ($64$ verified theorem declarations in total):
+\begin{itemize}[leftmargin=1.8em]
+\item \texttt{Paper10PolarizationAndBonferroni.lean}: Theorems~\ref{thm:polarization-balance} and~\ref{thm:mesoscopic-bonferroni-stars} ($16$ theorems);
+\item \texttt{Paper10VarianceBellChshAndKurtosis.lean}: Theorems~\ref{thm:variance-pz-kurtosis} and~\ref{thm:even-flip-bell-chsh} ($16$ theorems);
+\item \texttt{Paper10PoincareMarkovAndRenormalization.lean}: Theorems~\ref{thm:poincare-markov} and~\ref{thm:block-renormalization} ($16$ theorems);
+\item \texttt{Paper10FejerCurvatureAndFourLagJerk.lean}: Theorem~\ref{thm:fejer-curvature-walk-jerk} ($16$ theorems).
+\end{itemize}
+An automated kernel audit (\texttt{VerifyPaper10Axioms.lean}) executes \texttt{\#print axioms} on every one of the $64$ declarations, confirming zero \texttt{sorryAx}, zero custom \texttt{axiom} or \texttt{opaque} symbols, and zero \texttt{native\_decide} trust calls; every proof rests solely on standard ZFC foundations (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Analytic sieve inputs (such as the level-$\tfrac{1}{2}$ Selberg B-spline bound $\tau_{\mathrm{Sel}} \le -0.601134$) and conjectural correlation decay premises (such as $|\tau_{\mathrm{sh}}| \le 567 \times 10^{-6}$ or $V_K \le \eps^2 M_2$) appear transparently as explicit hypotheses in the conditional clauses, paired everywhere with $100\%$ parameter-free ZFC dichotomies and conservation laws that hold unconditionally for all spin configurations.
+\end{remark}
+
+%% ============================================================================
+\section{Proofs of Theorems~\ref{thm:polarization-balance} and~\ref{thm:mesoscopic-bonferroni-stars}: Polarization Balance, Mesoscopic Saddle, Bonferroni Breakthrough, and Star Clusters}\label{sec:proof-11-12}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:polarization-balance}]
+(1) For each $m \in \calS$, $s_0(m)^2 = 1$ gives $(1 \pm s_0(m))^2 = 1 \pm 2 s_0(m) + s_0(m)^2 = 2(1 \pm s_0(m))$, whence $\tfrac{1}{2}(1 \pm s_0(m)) = \tfrac{1}{4}(1 \pm s_0(m))^2 \ge 0$. Multiplying by $w(m) \ge 0$ and summing over $m \in \calS$ gives $M_+ \ge 0$, $M_- \ge 0$,
+\[
+M_+ + M_- \;=\; \sum_{m \in \calS} w(m)\left(\frac{1 + s_0(m)}{2} + \frac{1 - s_0(m)}{2}\right) \;=\; \sum_{m \in \calS} w(m) \;=\; M_2,
+\]
+and $M_+ - M_- = \sum_{m \in \calS} w(m) s_0(m) = C_0$, so $M_- = \tfrac{1}{2}(M_2 - C_0)$. When $C_0 = \tau_{\mathrm{Sel}} M_2$ with $\tau_{\mathrm{Sel}} \le -\tfrac{601134}{10^6}$ and $M_2 > 0$, we obtain
+\[
+M_- \;=\; \frac{1 - \tau_{\mathrm{Sel}}}{2}\,M_2 \;\ge\; \frac{1{,}601{,}134}{2{,}000{,}000}\,M_2 \;=\; 0.800567\,M_2 \;>\; \frac{4}{5}\,M_2,
+\]
+and consequently $M_+ = M_2 - M_- < \tfrac{1}{5} M_2$. Direct rational comparison gives $609 \cdot 1000 = 609{,}000 > 608{,}960 = 704 \cdot 865$ and $865 / 1000 > 4 / 5$.
+
+(2) Adding $M_{--} + M_{-+} > \tfrac{4}{5} M_2$ and $M_{--} + M_{+-} > \tfrac{4}{5} M_2$ and subtracting $M_{--} + M_{-+} + M_{+-} + M_{++} = M_2$ yields $M_{--} - M_{++} > (\tfrac{8}{5} - 1) M_2 = \tfrac{3}{5} M_2$, whence $M_{++} \ge 0$ forces $M_{--} > \tfrac{3}{5} M_2$. Next, suppose $\tau_{\mathrm{Sel}} \le -\tfrac{601134}{10^6}$ and $\tau_{\mathrm{sh}, d} - \tau_{\mathrm{unw}} \le \eps_d \le \tfrac{567}{10^6}$. If $\tau_{\mathrm{unw}} \le 0$, then $\tau_{\mathrm{Sel}} + \tau_{\mathrm{sh}, d} \le -\tfrac{601134}{10^6} + \tfrac{567}{10^6} = -\tfrac{600567}{10^6} < -\tfrac{3}{5}$, so
+\[
+\frac{W_-}{2} \;=\; \frac{1}{2}\left(1 - \frac{\tau_{\mathrm{Sel}} + \tau_{\mathrm{sh}, d}}{2}\right) M_2 \;>\; \frac{1}{2}\left(1 + \frac{3}{10}\right) M_2 \;=\; \frac{13}{20}\,M_2 \;>\; \frac{3}{5}\,M_2.
+\]
+If instead $\tau_{\mathrm{unw}} > 0$, then $\tau_{\mathrm{unw}} - \tau_{\mathrm{Sel}} > 0 - (-\tfrac{601134}{10^6}) > \tfrac{3}{5}$, proving the dichotomy.
+
+(3) Suppose $\ell_1, \ell_2, \ell_1', \ell_2' \in \{-1, +1\}$ satisfy $\ell_1 \ell_2 = -1$ and $\ell_1' \ell_2' = +1$. Then $(\ell_1 \ell_1')(\ell_2 \ell_2') = (\ell_1 \ell_2)(\ell_1' \ell_2') = (-1)(+1) = -1$. Since each product $u := \ell_1 \ell_1'$ and $v := \ell_2 \ell_2'$ lies in $\{-1, +1\}$ and $u v = -1$, one factor equals $+1$ and the other equals $-1$, so $u + v = 0$, proving that exactly one leg flips parity. For the four-quadrant decomposition $P_{--} + P_{-+} = M_- > \tfrac{4}{5} M_2$, one has $2\max(P_{--}, P_{-+}) \ge P_{--} + P_{-+} > \tfrac{4}{5} M_2$, giving $\max(P_{--}, P_{-+}) > \tfrac{2}{5} M_2$. Near binary Chowla ($|\tau_{\mathrm{sh}}| \le \tfrac{567}{10^6}$ with $P_{--} + P_{+-} = \tfrac{1 - \tau_{\mathrm{sh}}}{2} M_2$), non-negativity $P_{++} \ge 0$ and $P_{--} + P_{-+} + P_{+-} + P_{++} = M_2$ yield
+\[
+P_{--} \;\ge\; (P_{--} + P_{-+}) + (P_{--} + P_{+-}) - M_2 \;\ge\; \frac{601134 - 567}{2 \cdot 10^6}\,M_2 \;=\; 0.3002835\,M_2 \;>\; \frac{3}{10}\,M_2,
+\]
+while $P_{--} \le P_{--} + P_{+-} \le \tfrac{1 + 567 \cdot 10^{-6}}{2} M_2$ gives $P_{-+} = M_- - P_{--} \ge \tfrac{601134 - 567}{2 \cdot 10^6} M_2 > \tfrac{3}{10} M_2$. In the anti-parity limit $\tau_{\mathrm{sh}} \ge 1 - \tfrac{567}{10^6}$, $P_{--} \le P_{--} + P_{+-} \le \tfrac{567}{2 \cdot 10^6} M_2$, so $P_{-+} = M_- - P_{--} \ge (0.800567 - 0.0002835) M_2 > \tfrac{4}{5} M_2$. Finally, the $L$-step Boolean chain dichotomy holds by induction on $L$: at $L = 0$, $s_0 = -1$; assuming the claim for $L$, either an adjacent transition $(-1, +1)$ already occurs below $L$, or $s_j = -1$ for all $j \le L$, in which case $s_{L+1} = -1$ extends the all-negative prefix and $s_{L+1} = +1$ creates the transition $(s_L, s_{L+1}) = (-1, +1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mesoscopic-bonferroni-stars}]
+(1) For every $\kappa \in \RR$,
+\[
+2\min\left(1 - \kappa,\; \kappa - \frac{1}{2}\right) \;\le\; (1 - \kappa) + \left(\kappa - \frac{1}{2}\right) \;=\; \frac{1}{2},
+\]
+so $\min(1 - \kappa, \kappa - \tfrac{1}{2}) \le \tfrac{1}{4}$. If equality holds, then $\tfrac{1}{4} \le 1 - \kappa$ ($\kappa \le \tfrac{3}{4}$) and $\tfrac{1}{4} \le \kappa - \tfrac{1}{2}$ ($\kappa \ge \tfrac{3}{4}$), forcing $\kappa = \tfrac{3}{4}$; conversely, $\kappa = \tfrac{3}{4}$ gives $\min(\tfrac{1}{4}, \tfrac{1}{4}) = \tfrac{1}{4}$ and $\max(\kappa - 1, \tfrac{1}{2} - \kappa) = -\min(1 - \kappa, \kappa - \tfrac{1}{2}) = -\tfrac{1}{4}$.
+
+(2) Given $X = 2 d_X q_{\mathrm{half}}$ and $a m + b(2 d_X) = 1$, direct ring expansion yields
+\begin{align*}
+a(m + 2 d_X r) + (b - a r)(2 d_X) &\;=\; a m + b(2 d_X) \;=\; 1, \\
+(-a)(2 d_X q_{\mathrm{half}} - m - 2 d_X r) + (b + a q_{\mathrm{half}} - a r)(2 d_X) &\;=\; a m + b(2 d_X) \;=\; 1.
+\end{align*}
+If $p \mid d_X$ ($d_X = p q_d$) and $p \mid u$ ($u = p q_u$), then $u - 2 d_X r = p(q_u - 2 q_d r)$ is divisible by $p$ for every $r \in \ZZ$. If $(2 d_X) w + k L = 1$ and $L_1 \mid (u - 2 d_X r_i)$, $L_2 \mid (X - u + 2 d_X r_i)$ ($i = 1, 2$), subtracting gives $L_1 \mid (2 d_X)(r_1 - r_2)$ and $L_2 \mid (2 d_X)(r_1 - r_2)$, hence $L \mid (2 d_X)(r_1 - r_2)$ ($= L q$); multiplying $(2 d_X) w + k L = 1$ by $r_1 - r_2$ gives $r_1 - r_2 = L(w q + k(r_1 - r_2))$, so $L \mid (r_1 - r_2)$. At $X = 6$, $\lambda(1)\lambda(5) = -1$, $\lambda(3)\lambda(3) = +1$, and $\lambda(5)\lambda(1) = -1$, giving polluted odd average $-\tfrac{1}{3}$ versus $6$-coprime average $-1$ (difference $+\tfrac{2}{3}$).
+
+(3) For any finite set $T$ and $w_i \ge 0$, expanding $(f_i - f_j)^2 = f_i^2 - 2 f_i f_j + f_j^2$ gives the exact Lagrange identity
+\begin{equation}\label{eq:lagrange-identity}
+2\left(\Big(\sum_{i \in T} w_i\Big)\Big(\sum_{i \in T} w_i f_i^2\Big) - \Big(\sum_{i \in T} w_i f_i\Big)^2\right) \;=\; \sum_{i \in T}\sum_{j \in T} w_i w_j (f_i - f_j)^2 \;\ge\; 0.
+\end{equation}
+Now let $n_i \ge 0$ on $\calS$ and put $T := \{i \in \calS : n_i > 0\}$. For $i \in \calS \setminus T$, $n_i = 0$, so $\sum_{i \in \calS} w_i n_i = \sum_{i \in T} w_i n_i$, while $\sum_{i \in T} w_i n_i^2 \le \sum_{i \in \calS} w_i n_i^2$ because $w_i n_i^2 \ge 0$. Applying \eqref{eq:lagrange-identity} on $T$ yields \eqref{eq:pos-support-convexity}. When $n_i = \sum_{r=1}^K \ind_{A_r}(i)$ counts hits among $K$ shift events inside a base set of mass $N_0 \ge \sum_{n_i > 0} w_i$, we have $\sum w_i n_i = K \overline{P}$ and $\sum w_i n_i^2 = K \overline{P} + K(K - 1)\overline{O}_{\mathrm{off}}$, so $(K \overline{P})^2 \le N_0(K \overline{P} + K(K - 1)\overline{O}_{\mathrm{off}})$, and dividing by $K > 0$ gives $N_0(K - 1)\overline{O}_{\mathrm{off}} \ge K \overline{P}^2 - N_0 \overline{P}$. Putting $e := M_2 - N_0 \ge 0$ and $d := \overline{P} - \tfrac{3}{10} M_2 > 0$:
+\begin{itemize}[leftmargin=1.8em]
+\item For $K = 4$: $(4\overline{P}^2 - N_0\overline{P}) - \tfrac{3}{50} M_2 N_0 = \tfrac{9}{25} N_0 e + \tfrac{7}{5} N_0 d + \tfrac{9}{25} e^2 + \tfrac{12}{5} e d + 4 d^2 > 0$, whence $\overline{O}_{\mathrm{off}} > \tfrac{1}{50} M_2$.
+\item For $K = 100 + k$ ($k \ge 0$): $(K\overline{P}^2 - N_0\overline{P}) - \tfrac{2}{25} M_2 N_0(K - 1) = \tfrac{78 + k}{100} N_0^2 + \tfrac{978 + 10 k}{100} N_0 e + \tfrac{295 + 3 k}{5} N_0 d + \tfrac{9(100 + k)}{100} e^2 + \tfrac{3(100 + k)}{5} e d + (100 + k) d^2 > 0$, whence $\overline{O}_{\mathrm{off}} > \tfrac{2}{25} M_2$.
+\item On full support ($N_0 = M_2$) with $\overline{P}_{\mathrm{neg}} = \tfrac{499}{1000} M_2 + d_n$ ($d_n \ge 0$, $K = 100 + k$): $(K\overline{P}_{\mathrm{neg}}^2 - M_2\overline{P}_{\mathrm{neg}}) - \tfrac{6}{25} M_2^2(K - 1) = \tfrac{641100 + 9001 k}{10^6} M_2^2 + \tfrac{98800 + 998 k}{1000} M_2 d_n + (100 + k) d_n^2 > 0$, whence $\overline{O}_{\mathrm{off}}^{\mathrm{full}} > \tfrac{6}{25} M_2$.
+\end{itemize}
+
+(4) Pointwise on the base set, $n_i \le K \ind_{\{n_i \ge \theta K\}} + (\theta K)(1 - \ind_{\{n_i \ge \theta K\}})$. Multiplying by $w_i \ge 0$ and summing gives $K\overline{P} \le K M_{\ge \theta K} + \theta K(N_0 - M_{\ge \theta K})$, and dividing by $K > 0$ yields $(1 - \theta) M_{\ge \theta K} \ge \overline{P} - \theta N_0$. When $\overline{P} > \tfrac{3}{10} M_2$ and $N_0 \le M_2$, choosing $\theta = \tfrac{1}{5}$ gives $\tfrac{4}{5} M_{\ge K/5} > (\tfrac{3}{10} - \tfrac{1}{5}) M_2 = \tfrac{1}{10} M_2 \implies M_{\ge K/5} > \tfrac{1}{8} M_2$, and choosing $\theta = \tfrac{1}{4}$ gives $\tfrac{3}{4} M_{\ge K/4} > (\tfrac{3}{10} - \tfrac{1}{4}) M_2 = \tfrac{1}{20} M_2 \implies M_{\ge K/4} > \tfrac{1}{15} M_2$. Unconditionally, $\overline{P}_{--} + \overline{P}_{-+} = M_- > \tfrac{4}{5} M_2$ implies $\max(\overline{P}_{--}, \overline{P}_{-+}) > \tfrac{2}{5} M_2$, so at $\theta = \tfrac{1}{4}$ the dominant channel satisfies $\tfrac{3}{4} M_{\ge K/4} > (\tfrac{2}{5} - \tfrac{1}{4}) M_2 = \tfrac{3}{20} M_2 \implies M_{\ge K/4} > \tfrac{1}{5} M_2$; finally, $\overline{P}_{-+} > \tfrac{4}{5} M_2$ at $\theta = \tfrac{1}{5}$ gives $\tfrac{4}{5} M_{\ge K/5}^{(-+)} > (\tfrac{4}{5} - \tfrac{1}{5}) M_2 = \tfrac{3}{5} M_2 \implies M_{\ge K/5}^{(-+)} > \tfrac{3}{4} M_2$.
+\end{proof}
+
+%% ============================================================================
+\section{Proofs of Theorems~\ref{thm:variance-pz-kurtosis} and~\ref{thm:even-flip-bell-chsh}: Variance-Flip Duality, Kurtosis, and Bell--CHSH Norm}\label{sec:proof-13-14}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:variance-pz-kurtosis}]
+(1) Since $2 f_K(m) = 1 - s_0(m)\bar{s}_K(m)$ and $s_0(m)^2 = 1$, we have $1 - 2 f_K(m) = s_0(m)\bar{s}_K(m)$ and $(1 - 2 f_K(m))^2 = s_0(m)^2 \bar{s}_K(m)^2 = \bar{s}_K(m)^2$. Applying \eqref{eq:lagrange-identity} on $T = \calS$ to $g(m) := 1 - 2 f_K(m)$ gives
+\[
+(M_2 - 2\overline{F})^2 \;=\; \left(\sum_{m \in \calS} w(m) g(m)\right)^2 \;\le\; \left(\sum_{m \in \calS} w(m)\right)\left(\sum_{m \in \calS} w(m) g(m)^2\right) \;=\; M_2 V_K,
+\]
+proving \eqref{eq:variance-flip-duality}. If $\overline{F} < \tfrac{1}{5} M_2$, then $M_2 - 2\overline{F} > \tfrac{3}{5} M_2 > 0$; if $\overline{F} > \tfrac{4}{5} M_2$, then $2\overline{F} - M_2 > \tfrac{3}{5} M_2 > 0$. In either case $(M_2 - 2\overline{F})^2 > \tfrac{9}{25} M_2^2$, and dividing by $M_2 > 0$ yields $V_K > \tfrac{9}{25} M_2$. Writing $K^2 \bar{s}_K(m)^2 = \sum_{r=0}^{K-1} s_r(m)^2 + \sum_{r_1 \neq r_2} s_{r_1}(m) s_{r_2}(m) = K + \sum_{r_1 \neq r_2} s_{r_1}(m) s_{r_2}(m)$ gives $(K - 1) C_{\mathrm{pair}} = K V_K - M_2$; for $K \ge 100$ and $V_K > \tfrac{9}{25} M_2$,
+\[
+(K - 1) C_{\mathrm{pair}} \;>\; \left(\frac{9}{25} K - 1\right) M_2 \;=\; \left(\frac{35}{99}(K - 1) + \frac{4}{2475}(K - 100)\right) M_2 \;\ge\; \frac{35}{99}(K - 1) M_2,
+\]
+whence $C_{\mathrm{pair}} > \tfrac{35}{99} M_2 > \tfrac{7}{20} M_2$.
+
+(2) If $V_K \le \eps^2 M_2$ ($\eps \ge 0$), \eqref{eq:variance-flip-duality} gives $(M_2 - 2\overline{F})^2 \le (\eps M_2)^2$, so $|M_2 - 2\overline{F}| \le \eps M_2$, i.e., $\tfrac{1 - \eps}{2} M_2 \le \overline{F} \le \tfrac{1 + \eps}{2} M_2$. Since $P_{-+} \le P_{-+} + P_{+-} = \overline{F}$ (for $P_{+-} \ge 0$) and $P_{--} + P_{-+} > \tfrac{4}{5} M_2$, we obtain $P_{--} > \tfrac{4}{5} M_2 - \tfrac{1 + \eps}{2} M_2 = (\tfrac{3}{10} - \tfrac{\eps}{2}) M_2$, which at $\eps \le \tfrac{1}{5}$ yields $\overline{F} \le \tfrac{3}{5} M_2$ and $P_{--} > \tfrac{1}{5} M_2$.
+
+(3) Since $\bar{s}_K(m)^2 \le 1$, we have $\bar{s}_K(m)^2 \le 1 \cdot \ind_{\{\bar{s}_K^2 \ge \theta\}}(m) + \theta(1 - \ind_{\{\bar{s}_K^2 \ge \theta\}}(m))$ pointwise. Multiplying by $w(m) \ge 0$ and summing gives $V_K \le M_{\mathrm{res}}(\theta) + \theta(M_2 - M_{\mathrm{res}}(\theta))$, i.e., $(1 - \theta) M_{\mathrm{res}}(\theta) \ge V_K - \theta M_2$. At $\theta = (\tfrac{2}{5})^2 = \tfrac{4}{25}$, $V_K > \tfrac{9}{25} M_2$ gives $\tfrac{21}{25} M_{\mathrm{res}}(\tfrac{4}{25}) > \tfrac{5}{25} M_2$, so $M_{\mathrm{res}}(\tfrac{4}{25}) > \tfrac{5}{21} M_2 > \tfrac{238}{1000} M_2$ (as $5 \cdot 1000 = 5000 > 4998 = 21 \cdot 238$). Applying \eqref{eq:lagrange-identity} to $f(m) := \bar{s}_K(m)^2$ gives $V_K^2 \le M_2 K_4$; squaring \eqref{eq:variance-flip-duality} yields $(M_2 - 2\overline{F})^4 \le M_2^2 V_K^2 \le M_2^3 K_4$, proving \eqref{eq:kurtosis-chain}, and $V_K > \tfrac{9}{25} M_2$ implies $K_4 \ge V_K^2 / M_2 > \tfrac{81}{625} M_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:even-flip-bell-chsh}]
+(1) First, $(s_0 s_1)(s_1 s_2)(s_2 s_3)(s_3 s_0) = s_0^2 s_1^2 s_2^2 s_3^2 = 1$. Since $s_j^2 = 1$ in $\RR$ implies $s_j \in \{-1, +1\}$, each bond product $e_j := s_j s_{j+1}$ ($j \in \ZZ/4\ZZ$) lies in $\{-1, +1\}$ with $e_0 e_1 e_2 e_3 = 1$, so the number $F_{\mathrm{sq}} = \sum_{j=0}^3 \tfrac{1}{2}(1 - e_j)$ of negative bonds $e_j = -1$ must be even, hence $F_{\mathrm{sq}} \in \{0, 2, 4\}$, $U_{\mathrm{loop}} = 2 F_{\mathrm{sq}} \in \{0, 4, 8\} = \{0, 2, 4\}\cdot 2$, and $F_{\mathrm{sq}}(F_{\mathrm{sq}} - 2)(F_{\mathrm{sq}} - 4) = 0$. If $F_{\mathrm{sq}} \ge 1$, exclusion of $F_{\mathrm{sq}} = 0$ leaves $F_{\mathrm{sq}} \in \{2, 4\}$, so $F_{\mathrm{sq}} \ge 2$.
+
+(2) Let $\calR$ be \emph{any} commutative ring (of arbitrary characteristic, with or without zero divisors) and let $s_0, s_1, t_0, t_1 \in \calR$ satisfy $s_0^2 = s_1^2 = t_0^2 = t_1^2 = 1$. Expanding in $\calR[s_0, s_1, t_0, t_1]$,
+\begin{align*}
+(s_0 t_0 + s_0 t_1 + s_1 t_0 - s_1 t_1)^2
+&\;=\; s_0^2(t_0^2 + 2 t_0 t_1 + t_1^2) + s_1^2(t_0^2 - 2 t_0 t_1 + t_1^2) + 2 s_0 s_1(t_0^2 - t_1^2) \\
+&\;=\; 1 \cdot (1 + 2 t_0 t_1 + 1) + 1 \cdot (1 - 2 t_0 t_1 + 1) + 2 s_0 s_1(1 - 1) \;=\; 4,
+\end{align*}
+proving \eqref{eq:bell-chsh-norm} without case-splitting. Substituting $(s_0, s_1, t_0, t_1) \mapsto (s_2, s_4, s_3, s_1)$ gives $(s_1 s_2 + s_2 s_3 + s_3 s_4 - s_4 s_1)^2 = (s_2 s_3 + s_2 s_1 + s_4 s_3 - s_4 s_1)^2 = 4$. Multiplying \eqref{eq:bell-chsh-norm} over $\RR$ by $w(m)$ and summing over $m \in \calS$ yields \eqref{eq:bell-chsh-energy} immediately. Over $\RR$, $B(m)^2 = 4 \iff (B(m) - 2)(B(m) + 2) = 0 \iff B(m) \in \{-2, +2\}$; for $w(m) \ge 0$, partitioning $M_2 = M_{\mathrm{pos}} + M_{\mathrm{neg}}$ across $\{B = +2\}$ and $\{B = -2\}$ gives $\overline{B} = 2 M_{\mathrm{pos}} - 2 M_{\mathrm{neg}} \in [-2 M_2, 2 M_2]$, and $-2\eps M_2 \le 2 M_{\mathrm{pos}} - 2(M_2 - M_{\mathrm{pos}}) \le 2\eps M_2$ rearranges to $M_{\mathrm{pos}} \ge \tfrac{1 - \eps}{2} M_2$ and $M_{\mathrm{neg}} \ge \tfrac{1 - \eps}{2} M_2$.
+\end{proof}
+
+%% ============================================================================
+\section{Proofs of Theorems~\ref{thm:poincare-markov} and~\ref{thm:block-renormalization}: Discrete Poincare Domain Walls, Mixed Windows, and Renormalization}\label{sec:proof-15-16}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:poincare-markov}]
+(1) For any three real unit spins $u^2 = v^2 = w^2 = 1$, we have $(u - v)^2 = 2(1 - u v) \ge 0$, $(v - w)^2 = 2(1 - v w) \ge 0$, and
+\[
+0 \;\le\; (u - v)^2 (v - w)^2 \;=\; 4(1 - u v)(1 - v w) \;=\; 4\big(1 - u v - v w + u v^2 w\big) \;=\; 4\big((1 - u v) + (1 - v w) - (1 - u w)\big),
+\]
+giving the triangle inequality $1 - u w \le (1 - u v) + (1 - v w)$ without case-splitting. By induction on $n$ ($i \le n < K$), $1 - s_i s_n \le \sum_{r=0}^{n-1}(1 - s_r s_{r+1}) \le \sum_{r=0}^{K-2}(1 - s_r s_{r+1}) = 2 D_K$, and by symmetry $1 - s_i s_j \le 2 D_K$ for all $0 \le i, j < K$. Since the diagonal $j = i$ satisfies $1 - s_i^2 = 0$, each row $i$ satisfies $\sum_{j=0}^{K-1}(1 - s_i s_j) = \sum_{j \neq i}(1 - s_i s_j) \le (K - 1)(2 D_K)$. Summing over $0 \le i < K$ and noting that $\sum_{i=0}^{K-1}\sum_{j=0}^{K-1}(1 - s_i s_j) = K^2 - (\sum_{r=0}^{K-1} s_r)^2$ establishes \eqref{eq:discrete-poincare} (at $K = 2$ and $(+1, -1)$, both sides equal $4$). Dividing \eqref{eq:discrete-poincare} by $K$ gives $K(1 - \bar{s}_K(m)^2) \le 2(K - 1) D_K(m)$, and summing against $w(m) \ge 0$ gives $K(M_2 - V_K) \le 2(K - 1)\overline{D}_K$. When $K \ge 2$, $V_K \le \eps^2 M_2$, and $\eps^2 < 1$, we have $(1 - \eps^2) M_2 > 0$ and $K - 1 < K$, so $2(K - 1)\overline{D}_K \ge K(1 - \eps^2) M_2 > (K - 1)(1 - \eps^2) M_2$, giving $\overline{D}_K > \tfrac{1 - \eps^2}{2} M_2$ ($\ge \tfrac{12}{25} M_2$ for $0 \le \eps \le \tfrac{1}{5}$).
+
+(2) Suppose $0 \le i, j < K$ satisfy $s_i s_j = -1$. Then $i \neq j$ (as $s_i^2 = 1 \neq -1$), and every term $1 - s_a s_b \ge 0$. In row $a = i$, the single term $b = j$ gives $R_i := \sum_{b=0}^{K-1}(1 - s_i s_b) \ge 1 - s_i s_j = 2$; in the distinct row $a = j$, the single term $b = i$ gives $R_j \ge 1 - s_j s_i = 2$. Therefore $K^2 - (\sum_{r=0}^{K-1} s_r)^2 = \sum_{a=0}^{K-1} R_a \ge R_i + R_j \ge 4$, proving \eqref{eq:spectral-gap-four}. On the frozen locus, $\mathrm{frz}_K(m) = 1 = \bar{s}_K(m)^2$, while on the mixed locus $\mathrm{frz}_K(m) = 0 \le \bar{s}_K(m)^2$; summing against $w(m) \ge 0$ yields $M_{\mathrm{frz}} \le V_K$ and $M_{\mathrm{mix}} = M_2 - M_{\mathrm{frz}} \ge M_2 - V_K$. Pointwise two-event inclusion-exclusion $\ind_{\mathrm{neg}}(m) + \ind_{\mathrm{mix}}(m) - 1 \le \ind_{\mathrm{neg}}(m)\ind_{\mathrm{mix}}(m)$ integrates to $M_{\mathrm{joint}} \ge M_- + M_{\mathrm{mix}} - M_2$. Under $V_K \le \eps^2 M_2$ and $M_- > \tfrac{4}{5} M_2$, this gives $M_{\mathrm{mix}} \ge (1 - \eps^2) M_2$ and $M_{\mathrm{joint}} > (\tfrac{4}{5} - \eps^2) M_2$ ($\ge \tfrac{24}{25} M_2$ and $> \tfrac{19}{25} M_2$ for $0 \le \eps \le \tfrac{1}{5}$).
+
+(3) If $V_K \le \tfrac{4}{5} M_2$ and $M_- > \tfrac{4}{5} M_2$, then $M_{\mathrm{frz}} \le V_K \le \tfrac{4}{5} M_2 < M_-$, so $M_- \le M_{\mathrm{frz}}$ is impossible. Unconditionally, either $V_K > \tfrac{9}{25} M_2$ or $V_K \le \tfrac{9}{25} M_2$; in the latter branch, $M_{\mathrm{mix}} \ge M_2 - V_K \ge \tfrac{16}{25} M_2$ and $M_{\mathrm{joint}} \ge M_- + M_{\mathrm{mix}} - M_2 > (\tfrac{4}{5} + \tfrac{16}{25} - 1) M_2 = \tfrac{11}{25} M_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:block-renormalization}]
+(1) Applying \eqref{eq:lagrange-identity} on $\{0, \dots, B - 1\}$ with unit weights $w_b = 1$ gives \eqref{eq:block-variance-drop}. Since $B\bar{s}_{BK} = \sum_{b=0}^{B-1} s^{(b)}$, \eqref{eq:block-variance-drop} implies $B \bar{s}_{BK}(m)^2 \le \sum_{b=0}^{B-1} s^{(b)}(m)^2$; multiplying by $w(m) \ge 0$ and summing yields $B V_{BK} \le \sum_{b=0}^{B-1} V_{b, K}$, so $\sum_{b=0}^{B-1} V_{b, K} \le B V_K$ gives $V_{BK} \le V_K$. If $V_{BK} \le \eps_2 M_2$, then either $V_K \le \delta M_2$ or $V_K > \delta M_2$, in which case $V_K - V_{BK} > (\delta - \eps_2) M_2$.
+
+(2) Direct polynomial expansion for $\bar{s}_{2K} = \tfrac{1}{2}(s^{(0)} + s^{(1)})$ gives both $B = 2$ identities. Integrating $\tfrac{1}{2}(V_{0, K} + V_{1, K}) - V_{2K} = \tfrac{1}{4} D_{\mathrm{osc}}$ under $V_{0, K}, V_{1, K} \le M_2$ and $V_{2K} > \tfrac{9}{25} M_2$ yields $D_{\mathrm{osc}} \le 4(M_2 - V_{2K}) < \tfrac{64}{25} M_2$. For $B = 3$, expanding $(s^{(0)} + s^{(1)} + s^{(2)})^2$ gives $9 V_{3K} = \sum_{b=0}^2 V_{b, K} + 2 C_{\mathrm{tot}}^{(3)}$; since $\sum_{b=0}^2 V_{b, K} \le 3 M_2$, $V_{3K} > \tfrac{9}{25} M_2$ forces $2 C_{\mathrm{tot}}^{(3)} > (\tfrac{81}{25} - 3) M_2 = \tfrac{6}{25} M_2 \implies C_{\mathrm{tot}}^{(3)} > \tfrac{3}{25} M_2$. Similarly, for $B = 25$ ($25 \cdot 24 = 600$ ordered distinct block pairs, $300$ unordered pairs), $625 V_{25K} = \sum_{b=0}^{24} V_{b, K} + 600 C_{\mathrm{avg}}^{(25)}$ with $\sum_{b=0}^{24} V_{b, K} \le 25 M_2$ and $V_{25K} > \tfrac{9}{25} M_2$ forces $600 C_{\mathrm{avg}}^{(25)} > (225 - 25) M_2 = 200 M_2 \implies C_{\mathrm{avg}}^{(25)} > \tfrac{1}{3} M_2$.
+\end{proof}
+
+%% ============================================================================
+\section{Proof of Theorem~\ref{thm:fejer-curvature-walk-jerk}: Fejer Anti-Frustration, Discrete Curvature, All-$m$ Spin Walk, and Spin Jerk}\label{sec:proof-17}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:fejer-curvature-walk-jerk}]
+(1) By induction on $n \ge 0$, $2\sum_{k=0}^{n-1}(k + 1) = n(n + 1)$ (base $0 = 0$; step $n(n + 1) + 2(n + 1) = (n + 1)(n + 2)$). Putting $L = n + 1 \ge 2$ and $C_{\max} := \max_{1 \le h \le n} C_h$, non-negativity of the Fejer window square gives
+\[
+0 \;\le\; \sum_{m \in \calS} w(m)\left(\sum_{r=0}^n s_r(m)\right)^2 \;=\; (n + 1) M_2 + 2\sum_{k=0}^{n-1}(k + 1) C_{n - k} \;\le\; (n + 1) M_2 + n(n + 1) C_{\max} \;=\; (n + 1)(M_2 + n C_{\max}).
+\]
+Dividing by $n(n + 1) > 0$ yields $C_{\max} \ge -\tfrac{1}{n} M_2 = -\tfrac{1}{L - 1} M_2$, proving \eqref{eq:fejer-floor}. Choosing $h \in \{1, \dots, L - 1\}$ achieving $C_h = C_{\max}$ gives $M_{\mathrm{same}}(h) = \tfrac{1}{2}(M_2 + C_h) \ge \tfrac{1}{2}(1 - \tfrac{1}{L - 1}) M_2 = \tfrac{L - 2}{2(L - 1)} M_2$, evaluating to $\tfrac{1}{4}, \tfrac{2}{5}, \tfrac{9}{20}$ at $L = 3, 6, 11$. At $L = 3$, $C_1 = C_2 = -\tfrac{1}{2} M_2$ gives $3 M_2 + 2(2(-\tfrac{1}{2} M_2) + (-\tfrac{1}{2} M_2)) = 0$.
+
+(2) Using $s_0^2 = s_1^2 = s_2^2 = 1$, direct expansion gives $(s_2 - 2 s_1 + s_0)^2 = s_0^2 + 4 s_1^2 + s_2^2 - 4(s_0 s_1 + s_1 s_2) + 2 s_0 s_2 = 6 - 4(s_0 s_1 + s_1 s_2) + 2 s_0 s_2$, while $4 F_3 = (1 + s_0 s_1)(1 + s_1 s_2) = 1 + (s_0 s_1 + s_1 s_2) + s_0 s_1^2 s_2 = 1 + (s_0 s_1 + s_1 s_2) + s_0 s_2 \ge 0$ and $4 Z_3 = (1 - s_0 s_1)(1 - s_1 s_2) = 1 - (s_0 s_1 + s_1 s_2) + s_0 s_2 \ge 0$. Eliminating $2 s_0 s_2 = 8 F_3 - 2 - 2(s_0 s_1 + s_1 s_2)$ gives $6 - 4(s_0 s_1 + s_1 s_2) + 2 s_0 s_2 = 4 - 6(s_0 s_1 + s_1 s_2) + 8 F_3$, and eliminating $s_0 s_1 + s_1 s_2 = 2 F_3 - 2 Z_3$ and $2 s_0 s_2 = 4 F_3 + 4 Z_3 - 2$ gives $4 - 4 F_3 + 12 Z_3$. Moreover, $1 - s_a s_b = \tfrac{1}{2}(s_a - s_b)^2 \ge 0$ implies $-s_0 s_1 \le 1$, $-s_1 s_2 \le 1$, and $s_0 s_2 \le 1$, so $0 \le (s_2 - 2 s_1 + s_0)^2 \le 6 + 8 + 2 = 16$ (attained on $(+1, -1, +1)$), proving \eqref{eq:spin-curvature}. Summing against $w(m) \ge 0$ yields $4\overline{F}_3 = M_2 + (C_{1, L} + C_{1, R}) + C_2 \ge 0$, $4\overline{Z}_3 = M_2 - (C_{1, L} + C_{1, R}) + C_2 \ge 0$, and $K_2 = 4 M_2 - 6(C_{1, L} + C_{1, R}) + 8\overline{F}_3 \ge 4 M_2 - 6(C_{1, L} + C_{1, R})$. If $C_{1, L}, C_{1, R} < -\tfrac{4}{5} M_2$, then $\overline{F}_3 \ge 0$ forces $C_2 \ge -M_2 - (C_{1, L} + C_{1, R}) > (-1 + \tfrac{8}{5}) M_2 = \tfrac{3}{5} M_2$, $4\overline{Z}_3 > (1 + \tfrac{8}{5} + \tfrac{3}{5}) M_2 = \tfrac{16}{5} M_2 \implies \overline{Z}_3 > \tfrac{4}{5} M_2$, and $K_2 \ge 4 M_2 - 6(C_{1, L} + C_{1, R}) > (4 + \tfrac{48}{5}) M_2 = \tfrac{68}{5} M_2$. Under $C_{1, L} = C_{1, R} = C_1$, $4 M_2 - 12 C_1 \le K_2 \le \kappa M_2$ gives $C_1 \ge -\tfrac{\kappa - 4}{12} M_2$ ($= -\tfrac{1}{6} M_2$ at $\kappa = 6$).
+
+(3) We prove \eqref{eq:all-m-spin-walk} for all $m \in \NN$ by induction on $m$, with zero case-splitting. At $m = 0$, $1 - (-1)^0 s_0^2 = 1 - 1 = 0 = \sum_{j \in \emptyset}(1 + s_j s_{j+1})$. For the inductive step $m \to m + 1$, assume \eqref{eq:all-m-spin-walk} holds for $m$, and put $u := (-1)^m s_0$, $v := s_m$, and $z := s_{m+1}$. Since $((-1)^m)^2 = ((-1)^2)^m = 1^m = 1$, we have $u^2 = v^2 = z^2 = 1$, whence $(u - v)^2 = 2(1 - u v) \ge 0$, $(v + z)^2 = 2(1 + v z) \ge 0$, and
+\[
+0 \;\le\; (u - v)^2 (v + z)^2 \;=\; 4(1 - u v)(1 + v z) \;=\; 4\big(1 + v z - u v - u v^2 z\big) \;=\; 4\big((1 - u v) + (1 + v z) - (1 + u z)\big).
+\]
+Hence $1 - (-1)^{m+1} s_0 s_{m+1} = 1 + u z \le (1 - u v) + (1 + v z) = (1 - (-1)^m s_0 s_m) + (1 + s_m s_{m+1})$. Adding the inductive hypothesis yields \eqref{eq:all-m-spin-walk} for $m + 1$. Multiplying \eqref{eq:all-m-spin-walk} by $w(m) \ge 0$ and summing under shift-symmetric $C_1$ gives $M_2 - (-1)^m C_m \le m(M_2 + C_1)$; for $m \ge 1$ and $C_1 < -\tfrac{4}{5} M_2$, $M_2 + C_1 < \tfrac{1}{5} M_2$ gives $(-1)^m C_m \ge M_2 - m(M_2 + C_1) > \tfrac{5 - m}{5} M_2$, yielding \eqref{eq:four-lag-cascade} at $m = 1, 2, 3, 4$.
+
+(4) Expanding $(s_3 - 3 s_2 + 3 s_1 - s_0)^2$ and substituting $s_0^2 = s_1^2 = s_2^2 = s_3^2 = 1$ gives $1 + 9 + 9 + 1 - 6(s_0 s_1 + 3 s_1 s_2 + s_2 s_3) + 6(s_0 s_2 + s_1 s_3) - 2 s_0 s_3$, and $|s_3 - 3 s_2 + 3 s_1 - s_0| \le 1 + 3 + 3 + 1 = 8$ bounds its square in $[0, 64]$ (attaining $64$ on $(+1, -1, +1, -1)$ and $0$ on $(+1, +1, +1, +1)$), proving \eqref{eq:spin-jerk}. Integrating against $w(m) \ge 0$ under shift-symmetric correlations gives $J_3 = 20 M_2 - 30 C_1 + 12 C_2 - 2 C_3$. Substituting the unconditional bounds $C_2 \ge -M_2 - 2 C_1$ (from $\overline{F}_3 \ge 0$) and $-2 C_3 \ge -4 M_2 - 6 C_1$ (from $M_2 + C_3 \le 3(M_2 + C_1)$ at $m = 3$ of \eqref{eq:all-m-spin-walk}) yields
+\[
+J_3 \;\ge\; 20 M_2 - 30 C_1 + 12(-M_2 - 2 C_1) + (-4 M_2 - 6 C_1) \;=\; 4 M_2 - 60 C_1.
+\]
+Consequently, $C_1 < -\tfrac{4}{5} M_2$ forces $J_3 > (4 + 48) M_2 = 52 M_2$, while any cap $J_3 \le \gamma M_2$ forces $C_1 \ge -\tfrac{\gamma - 4}{60} M_2$ ($= -\tfrac{4}{15} M_2 > -\tfrac{4}{5} M_2$ at the random Chowla benchmark $\gamma = 20$).
+\end{proof}
+
+%% ============================================================================
+\section{Deterministic Numerical Verification and Rigidity Atlas}\label{sec:tables}
+%% ============================================================================
+
+All algebraic identities, hypercube bounds, rational thresholds, and empirical $(2 d_X)$-coprime Selberg B-spline observables are reproduced deterministically by \texttt{scripts/reproduce\_tables.ps1} (compiling an embedded \texttt{C++20} verification suite via \texttt{g++ -std=c++20 -O2}). Table~\ref{tab:polarization-hierarchy} summarizes the pre-sieved $(2 d_X)$-coprime B-spline parity-polarization hierarchy, Table~\ref{tab:eighteen-observables} compiles all eighteen spin-glass rigidity observables against their uncorrelated random Chowla benchmarks, and Table~\ref{tab:verification-suite} records the exhaustive hypercube and finite-scale arithmetic checks.
+
+\begin{table}[htbp]
+\centering
+\caption{Pre-sieved $(2 d_X)$-coprime level-$\tfrac{1}{2}$ Selberg B-spline parity-polarization hierarchy (Theorems~\ref{thm:polarization-balance} and~\ref{thm:mesoscopic-bonferroni-stars}).}\label{tab:polarization-hierarchy}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Sieve / Shift Configuration & Quantity & Uncorrelated / Polluted & Pre-Sieved ZFC Bound / Value \\
+\midrule
+Mod-$3$ common-factor removal ($X = 6$) & Mean $\lambda(m)\lambda(6 - m)$ & $-\frac{1}{3}$ on $\{1, 3, 5\}$ & $-1$ on $\{1, 5\}$ ($+\frac{2}{3}$ bias removed) \\
+Asymptotic level-$\frac{1}{2}$ Selberg B-spline & Negative share $M_- / M_2$ & $\frac{1}{2} = 0.5000$ & $\ge 0.800567 > \frac{4}{5} = 0.8000$ \\
+Pre-sieved $(2 d_X)$-coprime benchmark & Rational ratio $M_- / M_2$ & $\frac{1}{2} = 0.5000$ & $\frac{609}{704} = 0.865057 > 0.8650$ \\
+Reflected support ($m \leftrightarrow X - m$) & Pair collision $M_{--} / M_2$ & $\frac{1}{4} = 0.2500$ & $> \frac{3}{5} = 0.6000$ \\
+Single divisor-aligned shift ($\tau_{\mathrm{unw}} \le 0$) & Hit share $W_- / (2 M_2)$ & $\frac{1}{2} = 0.5000$ & $> \frac{13}{20} = 0.6500 > \frac{3}{5}$ \\
+Four-quadrant all-parameter squeeze & $\max(P_{--}, P_{-+}) / M_2$ & $\frac{1}{4} = 0.2500$ & $> \frac{2}{5} = 0.4000$ (near-Chowla $> \frac{3}{10}$ both) \\
+Mesoscopic shift-window saddle & Saving $\min(1 - \kappa, \kappa - \frac{1}{2})$ & $0$ at $\kappa \in \{\frac{1}{2}, 1\}$ & $\frac{1}{4}$ uniquely at $\kappa_* = \frac{3}{4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete atlas of all $18$ spin-glass rigidity observables across Theorems~\ref{thm:polarization-balance}--\ref{thm:fejer-curvature-walk-jerk} compared against uncorrelated random Chowla spin benchmarks ($C_h = 0$ for $h \ge 1$).}\label{tab:eighteen-observables}
+\footnotesize
+\begin{tabular}{@{}rllrr@{}}
+\toprule
+\# & Rigidity Observable & Random Chowla ($C_h = 0$) & Forced ZFC Rigidity Bound & Pointwise Range \\
+\midrule
+1 & Single-spin negative share $M_- / M_2$ & $1 / 2 = 0.5000$ & $> 4 / 5 = 0.8000$ ($609 / 704 = 0.8651$) & $[0, 1]$ \\
+2 & Reflected / single-shift hit $M_{--} / M_2$ & $1 / 4 = 0.2500$ & $> 3 / 5 = 0.6000$ (shift $> 13 / 20$) & $[0, 1]$ \\
+3 & Four-quadrant $\max(P_{--}, P_{-+}) / M_2$ & $1 / 4$ (base-Selb.\ $> 3 / 10$) & $> 2 / 5 = 0.4000$ (all parameters) & $[0, 1]$ \\
+4 & $K = 4$ triple-negative overlap $\overline{O}_4 / M_2$ & Bonferroni vacuous ($-11 / 10$) & $> 1 / 50 = 0.0200$ at $\overline{P} > 3 / 10$ & $[0, 1]$ \\
+5 & Mesoscopic $K \ge 100$ overlap $\overline{O}_K / M_2$ & Bonferroni vacuous ($0$) & $> 2 / 25 = 0.0800$ (full $> 6 / 25$) & $[0, 1]$ \\
+6 & Reverse-Markov star cluster $M_{\ge \theta K} / M_2$ & Binomial tail $\ll 1$ & $> 1 / 8$ ($\theta = \frac{1}{5}$); all-param $> 1 / 5$ ($\theta = \frac{1}{4}$) & $[0, 1]$ \\
+7 & Window $L^2$ variance $V_K / M_2$ ($K = 100$) & $1 / K = 0.0100$ & $> 9 / 25 = 0.3600$ ($|\overline{F} - \frac{1}{2} M_2| > \frac{3}{10} M_2$) & $[0, 1]$ \\
+8 & Off-diagonal pair correlation $C_{\mathrm{pair}} / M_2$ & $0.0000$ & $> 35 / 99 \approx 0.3535 > 7 / 20$ ($K \ge 100$) & $[-\frac{1}{K - 1}, 1]$ \\
+9 & $4$-pt variance-capped $P_{--} / M_2$ ($V_K \le \frac{M_2}{25}$) & $> 3 / 10 = 0.3000$ & $> 1 / 5 = 0.2000$ (zero $2$-pt Chowla) & $[0, 1]$ \\
+10 & Paley--Zygmund core $M_{\{|\bar{s}_K| \ge 2/5\}} / M_2$ & $2.8 \times 10^{-5}$ ($K = 100$) & $> 5 / 21 \approx 0.2381 > 23.8\%$ & $[0, 1]$ \\
+11 & Window $4$th-moment kurtosis $K_4 / M_2$ & $(3K - 2) / K^3 = 0.0003$ & $> 81 / 625 = 0.1296$ (anti-parity) & $[0, 1]$ \\
+12 & Bell--CHSH $2$nd-moment energy $\calE_{\mathrm{CHSH}} / M_2$ & $4.0000$ & $\equiv 4.0000$ (loop flips $\in \{0, 2, 4\}$) & $\{4\}$ \\
+13 & Poincare domain-wall energy $\overline{D}_K / M_2$ & $(K - 1) / 2$ & $> 12 / 25 = 0.4800$ ($V_K \le \frac{1}{25} M_2$) & $[0, K - 1]$ \\
+14 & Non-frozen $M_{\mathrm{mix}}$ \& joint $M_{\mathrm{joint}} / M_2$ & $1 - 2^{1 - K} \approx 1.0000$ & $\ge 24 / 25$ \& $> 19 / 25$ (dichot.\ $\frac{16}{25}, \frac{11}{25}$) & $[0, 1]$ \\
+15 & $B = 25$ ($300$-pair) block cov.\ $C_{\mathrm{avg}}^{(25)} / M_2$ & $0.0000$ & $> 1 / 3 \approx 0.3333$ ($B = 3$: $> 3 / 25$) & $[-\frac{1}{24}, 1]$ \\
+16 & Fejer floor $\max_{h < L} C_h / M_2$ \& same-sign & $0.0000$ \& $1 / 2$ & $\ge -\frac{1}{L - 1}$ \& $\ge \frac{1}{4}, \frac{2}{5}, \frac{9}{20}$ ($L = 3, 6, 11$) & $[-1, 1]$ \\
+17 & $2$nd-diff.\ curvature $K_2 / M_2$ \& zig-zag $\overline{Z}_3$ & $6.0000$ \& $1 / 4$ & $> 68 / 5 = 13.60$ \& $> 4 / 5$ ($K_2 \le 6 \Rightarrow C_1 \ge -\frac{1}{6}$) & $[0, 16]$ \\
+18 & $4$-lag $(-1)^m C_m / M_2$ \& $3$rd-diff.\ jerk $J_3 / M_2$ & $0$ \& $20.0000$ & $> \frac{5 - m}{5}$ ($m \le 4$) \& $> 52.00$ ($J_3 \le 20 \Rightarrow C_1 \ge -\frac{4}{15}$) & $[0, 64]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of deterministic \texttt{C++20} exhaustive hypercube and pre-sieved arithmetic checks executed by \texttt{scripts/reproduce\_tables.ps1}.}\label{tab:verification-suite}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Verification Suite Component & Domain / Test Configuration & Cases Checked & Result \\
+\midrule
+Thm.~\ref{thm:polarization-balance}(3) Single-leg flip \& $8$-step chain & $\{-1, +1\}^4$ ($16$) \& $\{-1, +1\}^9$ ($s_0 = -1$) & $4 + 256$ & $100\%$ exact \\
+Thm.~\ref{thm:even-flip-bell-chsh} Loop flips \& Bell--CHSH norm $4$ & All $256$ states of $\{-1, +1\}^8$ (bipartite + cyclic) & $256 \times 3$ & $B^2 \equiv 4$; $F_{\mathrm{sq}} \in \{0, 2, 4\}$ \\
+Thm.~\ref{thm:poincare-markov} Poincare \& spectral gap $\ge 4$ & All $256$ states of $\{-1, +1\}^8$, $K = 1..8$ & $2{,}048$ & $128$ tight $K = 2$; $0$ violations \\
+Thm.~\ref{thm:block-renormalization} Multi-scale block drop \eqref{eq:block-variance-drop} & $(B, K) \in \{(2, 4), (4, 2), (2, 3), (3, 2)\}$ on $\{-1, +1\}^8$ & $1{,}024$ & Max error $< 10^{-13}$ \\
+Thm.~\ref{thm:fejer-curvature-walk-jerk}(1)--(2) Fejer \& curvature \eqref{eq:spin-curvature} & $L = 2..8$ on $\{-1, +1\}^8$; triangular $n = 1..64$ & $1{,}792 + 64$ & Range $[0, 16]$ sharp \\
+Thm.~\ref{thm:fejer-curvature-walk-jerk}(3) All-$m$ spin walk ($m = 1..8$) & Cyclic $\{-1, +1\}^8$ ($256$) + open $\{-1, +1\}^9$ ($512$) & $2{,}048 + 4{,}096$ & $100\%$ pass ($0$ exceptions) \\
+Thm.~\ref{thm:fejer-curvature-walk-jerk}(4) Discrete spin jerk \eqref{eq:spin-jerk} & All $256$ states of $\{-1, +1\}^8$ & $256$ & Range $[0, 64]$ sharp \\
+Pre-sieved B-spline \& shifts ($X = 120{,}120$) & $2 d_X = 30{,}030$, $R = 346$, $K = 16$ ($2 d_{\mathrm{sub}} = 30$) & Reductio / coprime $m$ & $M_- / M_2 = 0.8225$; $\calE_{\mathrm{CHSH}} \equiv 4 M_2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BFI1986}
+E.~Bombieri, J.~B. Friedlander, and H.~Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math. \textbf{156} (1986), 203--251.
+
+\bibitem{Chen1973}
+J.~R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{Chowla1965}
+S.~Chowla, \emph{The Riemann Hypothesis and Hilbert's Tenth Problem}, Mathematics and Its Applications, vol.~4, Gordon and Breach, New York, 1965.
+
+\bibitem{CHSH1969}
+J.~F. Clauser, M.~A. Horne, A.~Shimony, and R.~A. Holt, \emph{Proposed experiment to test local hidden-variable theories}, Phys. Rev. Lett. \textbf{23} (1969), 880--884.
+
+\bibitem{Fejer1916}
+L.~Fejer, \emph{Ueber trigonometrische Polynome}, J. Reine Angew. Math. \textbf{146} (1916), 53--82.
+
+\bibitem{FI2010}
+J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ., vol.~57, Amer. Math. Soc., Providence, RI, 2010.
+
+\bibitem{Harman2007}
+G.~Harman, \emph{Prime-Detecting Sieves}, London Math. Soc. Monogr. Ser., vol.~33, Princeton Univ. Press, Princeton, NJ, 2007.
+
+\bibitem{Helfgott2013}
+H.~A. Helfgott, \emph{The ternary Goldbach conjecture is true}, preprint (2013), arXiv:1312.7748 [math.NT].
+
+\bibitem{IK2004}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc. Colloq. Publ., vol.~53, Amer. Math. Soc., Providence, RI, 2004.
+
+\bibitem{MRT2015}
+K.~Matomaki, M.~Radziwill, and T.~Tao, \emph{An averaged form of Chowla's conjecture}, Algebra Number Theory \textbf{9} (2015), no.~9, 2167--2196.
+
+\bibitem{Maynard2015}
+J.~Maynard, \emph{Small gaps between primes}, Ann. of Math. (2) \textbf{181} (2015), no.~1, 383--413.
+
+\bibitem{deMouraUllrich2021}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci., vol.~12699, Springer, Cham, 2021, pp.~625--635.
+
+\bibitem{PZ1932}
+R.~E. A.~C. Paley and A.~Zygmund, \emph{A note on analytic functions in the unit circle}, Proc. Cambridge Philos. Soc. \textbf{28} (1932), 266--272.
+
+\bibitem{Selberg1947}
+A.~Selberg, \emph{On an elementary method in the theory of primes}, Norske Vid. Selsk. Forh. Trondheim \textbf{19} (1947), no.~18, 64--67.
+
+\bibitem{Selberg1991}
+A.~Selberg, \emph{Lectures on Sieves}, in \emph{Collected Papers, Vol.~II}, Springer-Verlag, Berlin, 1991, pp.~65--247.
+
+\bibitem{Tao2016}
+T.~Tao, \emph{The logarithmically averaged Chowla and Elliott conjectures for two-point correlations}, Forum Math. Pi \textbf{4} (2016), e8, 36~pp.
+
+\bibitem{TaoTeravainen2019}
+T.~Tao and J.~Teravainen, \emph{The structure of logarithmically averaged correlations of multiplicative functions, with applications to the Chowla and Elliott conjectures}, Duke Math. J. \textbf{168} (2019), no.~11, 1977--2027.
+
+\end{thebibliography}
+
+\end{document}

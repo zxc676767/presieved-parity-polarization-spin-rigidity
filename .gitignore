@@ -1,0 +1,39 @@
+# Binary archives
+*.zip
+*.tar.gz
+*.7z
+
+# LaTeX build intermediates and outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.pdf
+
+# Lean 4 / Lake / Elan local toolchain and build artifacts
+.elan/
+.lake/
+.build_lib/
+build/
+*.olean
+*.ilean
+*.trace
+
+# C++ / OS temporary files
+bin/
+obj/
+*.dll
+*.exe
+*.o
+*.pdb
+.DS_Store
+Thumbs.db
+*~
+*.tmp
