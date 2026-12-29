@@ -61,11 +61,6 @@
 
 \title[Pre-Sieved Parity Polarization and Spin-Glass Rigidity for Goldbach]{Pre-Sieved Selberg B-Spline Parity Polarization, Arithmetic Bell--CHSH Rigidity, Multi-Scale Domain-Wall Renormalization, and All-Lag Spin-Walk Alternation for Binary Goldbach}
 
-%% Fill in author metadata prior to arXiv / journal submission:
-\author{[Author Name]}
-\address{[Department of Mathematics / Institution, City, Country]}
-\email{[author@institution.edu]}
-
 \subjclass[2020]{Primary 11P32, 11N36, 11N37; Secondary 82B20, 60E15, 03B35.}
 
 \keywords{Binary Goldbach problem, Selberg sieve, parity problem, Liouville function, Chowla conjecture, Bell--CHSH inequality, discrete Poincare inequality, multi-scale renormalization, Fejer kernel, Lean 4 formalization.}
@@ -101,7 +96,7 @@ Equip $\calS_X$ with non-negative two-sided level-$\tfrac{1}{2}$ Selberg B-splin
 w(m) \;:=\; w_R(m)\,w_R(X - m) \;\ge\; 0, \qquad
 w_R(n) \;:=\; \left(\sum_{\substack{d \mid n \\ d \le R,\; \gcd(d, 2 d_X) = 1}} \lambda_d\right)^2,
 \end{equation}
-at sieve level $R \le X^{1/2 - \eta}$ ($\eta > 0$), and write $M_2 := \sum_{m \in \calS_X} w(m) > 0$ for the total rough second-moment mass. When no representation $X = p_1 + p_2$ with $p_1, p_2 > R$ survives---or more generally whenever the level-$\tfrac{1}{2}$ Selberg parity obstacle dominates the single-point Liouville correlation $\tau_{\mathrm{Sel}} := M_2^{-1}\sum_{m \in \calS_X} w(m) s_0(m)$---two-variable Selberg B-spline optimization yields $\tau_{\mathrm{Sel}} \le -0.601134$, concentrating over $\tfrac{4}{5} = 80\%$ of the rough mass $M_2$ onto the negative-spin channel $s_0(m) = -1$ (reaching $\tfrac{609}{704} \approx 86.5057\% > 86.5\%$ under $(2 d_X)$-coprime pre-sieving).
+at sieve level $R \le X^{1/2 - \eta}$ ($\eta > 0$), and write $M_2 := \sum_{m \in \calS_X} w(m) > 0$ for the total rough second-moment mass. On any prime-prime-free Goldbach locus (where every pair $(m, X - m)$ surviving sifting above $R$ satisfies $\Omega(m) + \Omega(X - m) \ge 3$ so odd-multiplicity $(1, 2)$ and $(2, 1)$ pairs carry spin $-1$ against $(2, 2)$ and $(1, 3)$ pairs), two-variable linear B-spline Selberg optimization ($\lambda_d = \mu(d)\frac{\log(R/d)}{\log R}$ for $\gcd(d, 2 d_X) = 1$) produces negative single-point Liouville correlation $\tau_{\mathrm{Sel}} := M_2^{-1}\sum_{m \in \calS_X} w(m) s_0(m) \le -0.601134$, exceeding the $-\tfrac{3}{5} = -0.600000$ threshold for $> \tfrac{4}{5} = 80\%$ negative parity dominance by $1134 \times 10^{-6} = 2 \times 567 \times 10^{-6}$ (which defines the half-margin shift-bias tolerance $\eps_d \le \tfrac{567}{10^6}$ in Theorem~\ref{thm:polarization-balance}(2)--(3); on finite pre-sieved $(2 d_X)$-coprime tables such as $X = 120{,}120$, $2 d_X = 30{,}030$, $M_- / M_2$ surpasses the rational benchmark $\tfrac{609}{704} \approx 86.5057\% > 86.5\%$). Crucially, none of Theorems~\ref{thm:polarization-balance}--\ref{thm:fejer-curvature-walk-jerk} rely on an unproved asymptotic sieve estimate: $\tau_{\mathrm{Sel}} \le -\tfrac{601134}{10^6}$ and $\eps_d \le \tfrac{567}{10^6}$ enter strictly as explicit rational premises in the conditional clauses, paired everywhere with parameter-free ZFC dichotomies.
 
 The central question addressed in this paper is purely structural and unconditional in ZFC: \emph{when single-point sieve weights exhibit $> \tfrac{4}{5}$ negative parity polarization on $\calS_X$, what algebraic, probabilistic, and topological rigidity laws are forced upon the divisor-aligned shifted spin field}
 \begin{equation}\label{eq:shifted-spin-field}

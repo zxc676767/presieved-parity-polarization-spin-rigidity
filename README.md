@@ -6,7 +6,7 @@ Complete standalone `Lean 4 v4.15.0` + `Mathlib4 v4.15.0` (`autoImplicit = false
 
 ## Repository Layout
 
-- `paper/presieved_parity_polarization_spin_rigidity.tex`: Self-contained `amsart` LaTeX manuscript establishing **Theorems 1.1--1.7** and **Tables 1--3** (pure 7-bit ASCII, self-contained `thebibliography`).
+- `paper/presieved_parity_polarization_spin_rigidity.tex`: Self-contained anonymous-preprint `amsart` LaTeX manuscript establishing **Theorems 1.1--1.7** and **Tables 1--3** (pure 7-bit ASCII, self-contained `thebibliography`).
 - `paper/presieved_parity_polarization_spin_rigidity.md`: Clean Markdown edition of the manuscript for direct GitHub reading.
 - `GoldbachZfcReduction/Paper10PolarizationAndBonferroni.lean`: Complete unconditional ZFC proofs of **Theorem 1.1** and **Theorem 1.2** (`16` verified theorem declarations):
   - **Theorem 1.1 (Pre-Sieved Selberg B-Spline Parity-Polarization Balance, Reflected Collision, Single-Leg Flip, and Four-Quadrant Dichotomy)**: Unit-spin partition balance `M_+ + M_- = M_2` and signed correlation `M_+ - M_- = C_0`, single-spin negative dominance `M_- > (4/5) M_2` (`M_+ < (1/5) M_2`) under `tau_sel <= -601134 / 10^6` alongside the pre-sieved `(2 d_X)`-coprime rational benchmark `609 / 704 > 865 / 1000 > 4 / 5`, reflected-support pair collision `M_{--} > (3/5) M_2` and single-shift negative hit `W_- / 2 > (13/20) M_2 > (3/5) M_2`, single-leg asymmetric parity-flip Boolean identity `(lm * lmh) * (lxm * lxmh) = -1` and `lm * lmh + lxm * lxmh = 0`, parameter-free four-quadrant floor `max(P_{--}, P_{-+}) > (2/5) M_2` with simultaneous `> (3/10) M_2` near binary Chowla, and inductive `L`-step Boolean shift-chain dichotomy.
@@ -27,13 +27,13 @@ Complete standalone `Lean 4 v4.15.0` + `Mathlib4 v4.15.0` (`autoImplicit = false
 
 | Paper Result | Lean 4 Module & Declarations | Count | Foundational Status |
 | :--- | :--- | ---: | :--- |
-| Theorem 1.1(1)--(3) | `Paper10PolarizationAndBonferroni.lean`: `paper10_thm1_1_*` | `6` | `100%` Unconditional in ZFC (sieve input `tau_sel <= -0.601134` explicit premise) |
-| Theorem 1.2(1)--(4) | `Paper10PolarizationAndBonferroni.lean`: `paper10_thm1_2_*` | `10` | `100%` Unconditional in ZFC |
-| Theorem 1.3(1)--(3) | `Paper10VarianceBellChshAndKurtosis.lean`: `paper10_thm1_3_*` | `9` | `100%` Unconditional in ZFC |
-| Theorem 1.4(1)--(2) | `Paper10VarianceBellChshAndKurtosis.lean`: `paper10_thm1_4_*` | `7` | `100%` Unconditional in ZFC (`[CommRing R]` universal identity) |
-| Theorem 1.5(1)--(3) | `Paper10PoincareMarkovAndRenormalization.lean`: `paper10_thm1_5_*` | `9` | `100%` Unconditional in ZFC |
-| Theorem 1.6(1)--(2) | `Paper10PoincareMarkovAndRenormalization.lean`: `paper10_thm1_6_*` | `7` | `100%` Unconditional in ZFC |
-| Theorem 1.7(1)--(4) | `Paper10FejerCurvatureAndFourLagJerk.lean`: `paper10_thm1_7_*` | `16` | `100%` Unconditional in ZFC (all-`m` induction for `m : Nat`) |
+| Theorem 1.1(1)--(3) | `Paper10PolarizationAndBonferroni.lean`: `paper10_thm1_1_*` | `6` | `100%` Pure ZFC (native `Finset` & Boolean proofs; benchmarks `tau_sel <= -601134/10^6`, `eps_d <= 567/10^6` explicit rational premises) |
+| Theorem 1.2(1)--(4) | `Paper10PolarizationAndBonferroni.lean`: `paper10_thm1_2_*` | `10` | `100%` Pure ZFC (native `Int` Bezout coprimality, `Finset.filter` positive-support convexity & reverse-Markov bounds) |
+| Theorem 1.3(1)--(3) | `Paper10VarianceBellChshAndKurtosis.lean`: `paper10_thm1_3_*` | `9` | `100%` Pure ZFC (native `Finset` variance-flip duality, Paley--Zygmund resonance & kurtosis chain) |
+| Theorem 1.4(1)--(2) | `Paper10VarianceBellChshAndKurtosis.lean`: `paper10_thm1_4_*` | `7` | `100%` Pure ZFC (universal `[CommRing R]` Bell--CHSH constant norm `4` & closed-loop even-flip invariant) |
+| Theorem 1.5(1)--(3) | `Paper10PoincareMarkovAndRenormalization.lean`: `paper10_thm1_5_*` | `9` | `100%` Pure ZFC (inductive discrete 1D Poincare domain-wall inequality, spectral gap `4` & weighted Markov bounds) |
+| Theorem 1.6(1)--(2) | `Paper10PoincareMarkovAndRenormalization.lean`: `paper10_thm1_6_*` | `7` | `100%` Pure ZFC (native `Finset` multi-scale block renormalization double-sum identity & covariance floors) |
+| Theorem 1.7(1)--(4) | `Paper10FejerCurvatureAndFourLagJerk.lean`: `paper10_thm1_7_*` | `16` | `100%` Pure ZFC (Fejer floor, discrete curvature `K_2`, all-`m` (`m : Nat`) inductive spin walk & jerk `J_3`) |
 | **Total** | **`VerifyPaper10Axioms.lean`** | **`64`** | **`{propext, Classical.choice, Quot.sound}` only** |
 
 ## Building and Verifying Locally

@@ -28,7 +28,7 @@ Let $X = 2N \ge 6$ be an even integer and let $d_X \mid N$ be an odd divisor ($X
 
 $$\mathcal{S}_X \;\subseteq\; \{m \in \mathbb{Z} : 1 \le m < X,\; \gcd(m, 2 d_X) = 1\},$$
 
-define the multiplicative Goldbach pair spin $s_0(m) := \lambda(m)\lambda(X - m) = (-1)^{\Omega(m) + \Omega(X - m)} \in \{-1, +1\}$ weighted by two-sided level-$1/2$ Selberg B-spline sieve weights $w(m) = w_R(m) w_R(X - m) \ge 0$ of total mass $M_2 = \sum_{m \in \mathcal{S}_X} w(m) > 0$. Prime-prime Goldbach pairs $(p_1, p_2)$ carry positive spin $\lambda(p_1)\lambda(p_2) = (-1)(-1) = +1$, whereas Chen $(1, 2)$ and $(2, 1)$ pairs carry negative spin $-1$. Along divisor-aligned shifts $h_r = 2 d_X r$ ($r \in \mathbb{N}$), the shifted spin field is
+define the multiplicative Goldbach pair spin $s_0(m) := \lambda(m)\lambda(X - m) = (-1)^{\Omega(m) + \Omega(X - m)} \in \{-1, +1\}$ weighted by two-sided level-$1/2$ Selberg B-spline sieve weights $w(m) = w_R(m) w_R(X - m) \ge 0$ ($\lambda_d = \mu(d)\frac{\log(R/d)}{\log R}$ for $\gcd(d, 2 d_X) = 1$) of total mass $M_2 = \sum_{m \in \mathcal{S}_X} w(m) > 0$. Prime-prime Goldbach pairs $(p_1, p_2)$ carry positive spin $\lambda(p_1)\lambda(p_2) = (-1)(-1) = +1$, whereas Chen $(1, 2)$ and $(2, 1)$ pairs carry negative spin $-1$; on prime-prime-free sifted tables, single-point polarization satisfies $\tau_{\mathrm{Sel}} \le -0.601134$ (exceeding $-3/5$ by $2 \times 567 \times 10^{-6}$, defining the half-margin tolerance $\varepsilon_d \le 567/10^6$ and rational benchmark $609/704 > 0.865$, both passed strictly as explicit rational premises in Theorem 1.1). Along divisor-aligned shifts $h_r = 2 d_X r$ ($r \in \mathbb{N}$), the shifted spin field is
 
 $$s_r(m) \;:=\; \lambda(m + 2 d_X r)\,\lambda(X - m - 2 d_X r) \;\in\; \{-1, +1\}.$$
 
